@@ -1771,18 +1771,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMotor
   speed: 5
   sprintSpeed: 8
-  gravity: -9.8
-  crouchSpeed: 2.5
-  crouchHeight: 1
-  crouchTransitionSpeed: 8
-  ceilingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  jumpHeight: 3
-  wallJumpForce: 5
-  wallJumpDuration: 0.15
-  wallCheckDistance: 0.6
-  wallJumpLimit: 1
+  gravity: -20
+  jumpHeight: 1.5
 --- !u!114 &6910622073548298426
 MonoBehaviour:
   m_ObjectHideFlags: 0
