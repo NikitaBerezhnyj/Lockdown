@@ -1,6 +1,6 @@
-# SHTOPOR
+# Lockdown
 
-SHTOPOR is a retro first-person shooter set in 1990s Japan.
+Lockdown is a retro first-person shooter set in 1990s Japan.
 
 The game focuses on fast-paced combat, exploration, and clearing levels from enemies while finding key cards and interacting with the environment.
 
@@ -32,7 +32,7 @@ The project is currently in the prototype stage and may grow with new mechanics,
 2. Clone the repository:
 
 ```bash
-git clone https://github.com/st9265742-afk/HammerTeam-Project.git
+git clone https://github.com/NikitaBerezhnyj/Lockdown.git
 ```
 
 3. Open the project in Unity Hub.
