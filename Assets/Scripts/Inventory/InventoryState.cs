@@ -12,6 +12,11 @@ public class InventoryState
 
     public WeaponState FindWeapon(WeaponData data) => _weapons.Find(w => w.Data == data);
 
+    public bool CanEquip(WeaponState weapon)
+    {
+        return !weapon.Data.IsThrowable || weapon.MagazineAmmo > 0 || Ammo.Get(weapon.Data.AmmoType) > 0;
+    }
+
     public WeaponState AddWeapon(WeaponData data)
     {
         WeaponState state = new WeaponState(data);

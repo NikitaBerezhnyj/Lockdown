@@ -48,6 +48,11 @@ public abstract class Weapon : MonoBehaviour
         SpendShot();
     }
 
+    public void BlockFire(float seconds)
+    {
+        _nextFireTime = Mathf.Max(_nextFireTime, Time.time + seconds);
+    }
+
     private bool CanFire()
     {
         return Time.time >= _nextFireTime && _state != null && _state.MagazineAmmo > 0;

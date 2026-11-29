@@ -6,6 +6,6 @@ public class WeaponState
     public WeaponState(WeaponData data)
     {
         Data = data;
-        MagazineAmmo = data.MagazineSize;
+        MagazineAmmo = data.IsThrowable ? 0 : data.MagazineSize;
     }
 }

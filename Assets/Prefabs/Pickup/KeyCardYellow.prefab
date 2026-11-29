@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2418611148476547032, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4453051208970954350, guid: 5f273e6f23b8494b851808a84f656e67, type: 3}
     - target: {fileID: 3726150287815228098, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -45,6 +49,34 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3726150287815228098, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623460176873103228, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623460176873103228, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623460176873103228, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623460176873103228, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623460176873103228, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623460176873103228, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623460176873103228, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}

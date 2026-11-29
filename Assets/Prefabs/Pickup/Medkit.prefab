@@ -52,6 +52,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Medkit
       objectReference: {fileID: 0}
+    - target: {fileID: 2418611148476547032, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 6432961967870269468, guid: c3f81056c8df4f26a40cc97d2b7f949c, type: 3}
+    - target: {fileID: 8348359511393286598, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1369362d4f431dd46ac696bc16722216, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -48,9 +48,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3987332640056518767, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 7468779842194331021, guid: 30b525b8a63d71e40b3ed3062b23c7ac, type: 3}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7286313272146685553, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 36f448ef356797243a6a5428bde8b05d, type: 2}
     - target: {fileID: 8158143694255100170, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
       propertyPath: m_Name
-      value: AmmoShell
+      value: AmmoShells
       objectReference: {fileID: 0}
     - target: {fileID: 8321599814438346325, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
       propertyPath: amount

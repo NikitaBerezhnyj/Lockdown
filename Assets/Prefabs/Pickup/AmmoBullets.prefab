@@ -48,9 +48,45 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3987332640056518767, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -149855809665308495, guid: dabfb169975914a44a9b481fa463445a, type: 3}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7286313272146685553, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0fda3e8b91dfe7d458d5570424802f77, type: 2}
     - target: {fileID: 8158143694255100170, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
       propertyPath: m_Name
-      value: Ammo
+      value: AmmoBullets
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

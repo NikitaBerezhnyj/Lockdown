@@ -52,6 +52,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArmorPickup
       objectReference: {fileID: 0}
+    - target: {fileID: 2418611148476547032, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -3041730669126319703, guid: f78dfa94f234424e826765bc0913d4c6, type: 3}
     - target: {fileID: 8348359511393286598, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

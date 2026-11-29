@@ -48,6 +48,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3987332640056518767, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: -2432090755550338912, guid: dd06e3de2adf92b45ba7fc88f944ed4b, type: 3}
+    - target: {fileID: 5561446495928600779, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2298ffcbe30148740917c3d773cd35e1, type: 2}
+    - target: {fileID: 7286313272146685553, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2298ffcbe30148740917c3d773cd35e1, type: 2}
     - target: {fileID: 8158143694255100170, guid: a08e57f519f3eb24082be7048ee313f7, type: 3}
       propertyPath: m_Name
       value: AmmoGranades

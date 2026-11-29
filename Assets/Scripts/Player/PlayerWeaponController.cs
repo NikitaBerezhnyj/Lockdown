@@ -11,6 +11,9 @@ public class PlayerWeaponController : MonoBehaviour
     [Header("Starting loadout")]
     [SerializeField] private WeaponData startingWeapon;
     [SerializeField] private int startingAmmo = 24;
+    [SerializeField] private WeaponData startingThrowable;
+
+    private const float AutoSwitchFireDelay = 0.5f;
 
     private PlayerInventory _inventory;
     private readonly Dictionary<WeaponState, Weapon> _instances = new Dictionary<WeaponState, Weapon>();
@@ -46,19 +49,28 @@ public class PlayerWeaponController : MonoBehaviour
         {
             _inventory.AddWeapon(startingWeapon, startingAmmo);
         }
+
+        // Owned from the start, but stays hidden until the player picks up ammo for it
+        if (startingThrowable != null)
+        {
+            _inventory.AddWeapon(startingThrowable, 0);
+        }
     }
 
     public void SwitchWeapon(int direction)
     {
         int count = _inventory.State.Weapons.Count;
 
-        if (count <= 1)
+        for (int step = 1; step < count; step++)
         {
-            return;
-        }
+            int next = (_inventory.State.CurrentWeaponIndex + direction * step + count) % count;
 
-        int next = (_inventory.State.CurrentWeaponIndex + direction + count) % count;
-        Equip(next);
+            if (_inventory.State.CanEquip(_inventory.State.Weapons[next]))
+            {
+                Equip(next);
+                return;
+            }
+        }
     }
 
     public void ProcessFire(bool fire, bool alternateFire)
@@ -77,6 +89,8 @@ public class PlayerWeaponController : MonoBehaviour
         {
             _currentWeapon.TryAlternateFire();
         }
+
+        SwitchAwayIfEmpty();
     }
 
     public void Reload()
@@ -85,6 +99,21 @@ public class PlayerWeaponController : MonoBehaviour
         {
             _currentWeapon.Reload();
         }
+    }
+
+    private void SwitchAwayIfEmpty()
+    {
+        WeaponState current = _inventory.State.Weapons[_inventory.State.CurrentWeaponIndex];
+
+        if (_inventory.State.CanEquip(current))
+        {
+            return;
+        }
+
+        SwitchWeapon(-1);
+
+        // So a still held trigger doesn't instantly fire the next weapon
+        _currentWeapon.BlockFire(AutoSwitchFireDelay);
     }
 
     private void HandleWeaponAdded(WeaponState state)
@@ -110,9 +139,10 @@ public class PlayerWeaponController : MonoBehaviour
             return;
         }
 
-        Weapon weapon = _instances[_inventory.State.Weapons[index]];
+        WeaponState state = _inventory.State.Weapons[index];
+        Weapon weapon = _instances[state];
 
-        if (weapon == _currentWeapon)
+        if (weapon == _currentWeapon || !_inventory.State.CanEquip(state))
         {
             return;
         }
@@ -125,5 +155,10 @@ public class PlayerWeaponController : MonoBehaviour
         _currentWeapon = weapon;
         _currentWeapon.gameObject.SetActive(true);
         _inventory.State.CurrentWeaponIndex = index;
+
+        if (state.Data.IsThrowable && state.MagazineAmmo == 0)
+        {
+            weapon.Reload();
+        }
     }
 }
