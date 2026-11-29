@@ -41,11 +41,11 @@ git clone https://github.com/NikitaBerezhnyj/Lockdown.git
 
 ## License & Community Guidelines
 
-- [GNU GPL v3 License](LICENSE) — project license.
+- [MIT License](LICENSE) — project license.
 - [Code of Conduct](CODE_OF_CONDUCT.md) — expected behavior for contributors.
 - [Contributing Guide](CONTRIBUTING.md) — how to contribute to the project.
 - [Security Policy](SECURITY.md) — reporting security issues.
 
 ## Feedback
 
-If you find a bug or have a suggestion, please create an [issue](<repository-url>/issues) on GitHub.
+If you find a bug or have a suggestion, please create an [issue](https://github.com/NikitaBerezhnyj/Lockdown/issues) on GitHub.
