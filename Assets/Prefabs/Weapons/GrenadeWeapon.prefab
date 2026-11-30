@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7161111112644677227}
   - component: {fileID: 1777888817887380673}
   - component: {fileID: 3386620266515844898}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: GrenadeWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}

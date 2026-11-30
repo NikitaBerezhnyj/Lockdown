@@ -7,24 +7,9 @@ public abstract class Pickup : MonoBehaviour, IInteractable
 
     public void Interact(GameObject interactor)
     {
-        TryPickUpFrom(interactor);
-    }
+        PlayerInventory inventory = interactor.GetComponentInParent<PlayerInventory>();
 
-    private void OnTriggerEnter(Collider other)
-    {
-        TryPickUpFrom(other.gameObject);
-    }
-
-    private void TryPickUpFrom(GameObject target)
-    {
-        PlayerInventory inventory = target.GetComponentInParent<PlayerInventory>();
-
-        if (inventory == null)
-        {
-            return;
-        }
-
-        if (TryPickUp(inventory))
+        if (inventory != null && TryPickUp(inventory))
         {
             Destroy(gameObject);
         }

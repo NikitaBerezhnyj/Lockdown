@@ -6,6 +6,7 @@ public class PlayerWeaponController : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Camera playerCamera;
+    [SerializeField] private Camera weaponCamera;
     [SerializeField] private Transform weaponHolder;
 
     [Header("Starting loadout")]
@@ -73,6 +74,7 @@ public class PlayerWeaponController : MonoBehaviour
         float blend = aimSpeed * Time.deltaTime;
 
         playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFieldOfView, blend);
+        weaponCamera.fieldOfView = playerCamera.fieldOfView;
         weaponHolder.localPosition = Vector3.Lerp(weaponHolder.localPosition, targetPosition, blend);
     }
 

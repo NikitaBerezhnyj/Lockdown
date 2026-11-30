@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6005780620272135226}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,8 +43,7 @@ GameObject:
   - component: {fileID: 1772434187439573897}
   - component: {fileID: 3166584258016112021}
   - component: {fileID: 2683870134246381255}
-  - component: {fileID: 8321094165351561352}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,23 +122,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &8321094165351561352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3397625938788027178}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0be241b0bbe50264d9644a4080281b2f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HitscanWeapon
-  damage: 10
-  fireRate: 0.2
-  range: 100
-  pellets: 1
-  spread: 0
 --- !u!1 &5055560477962587608
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,7 +132,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3281542882914451952}
   - component: {fileID: -8558521639316694424}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Weapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -202,7 +184,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1225373626830011283}
   - component: {fileID: 6562884330911660649}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Muzzle
   m_TagString: Untagged
   m_Icon: {fileID: 0}

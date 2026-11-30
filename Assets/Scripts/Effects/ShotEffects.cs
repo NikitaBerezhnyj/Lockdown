@@ -13,6 +13,12 @@ public class ShotEffects : MonoBehaviour
         GameObject flash = Instantiate(muzzleFlashPrefab, transform.position, transform.rotation * roll);
 
         flash.transform.SetParent(transform);
+
+        foreach (Renderer part in flash.GetComponentsInChildren<Renderer>())
+        {
+            part.gameObject.layer = gameObject.layer;
+        }
+
         Destroy(flash, flashDuration);
     }
 
