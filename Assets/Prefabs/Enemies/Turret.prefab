@@ -317,6 +317,7 @@ MonoBehaviour:
   shotDamage: 5
   pellets: 1
   spread: 0.03
+  effects: {fileID: 8950951161708111322}
   meleeRange: 0
   meleeDamage: 0
 --- !u!114 &7101434179219255523
@@ -342,6 +343,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7638948094136500711}
+  - component: {fileID: 8950951161708111322}
   m_Layer: 0
   m_Name: Muzzle
   m_TagString: Untagged
@@ -545,3 +547,19 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &8950951161708111322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4936026448500390059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a629d4d05e84e128ba9ee242229a845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShotEffects
+  tracerPrefab: {fileID: 3571165243208327904, guid: 173714726c1672297608d9425d111a9d, type: 3}
+  muzzleFlashPrefab: {fileID: 8317736052146045479, guid: f675299b0c83e786d1711cbd2106119e, type: 3}
+  impactPrefab: {fileID: 4060603841276129323, guid: e261e34a7b6bc3c62475263c78549014, type: 3}
+  flashDuration: 0.05

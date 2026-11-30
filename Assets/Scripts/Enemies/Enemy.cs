@@ -21,7 +21,6 @@ public class Enemy : MonoBehaviour
     private PlayerHealth _player;
     private Collider _playerCollider;
     private NavMeshAgent _agent;
-    private EnemyAttack _attack;
     private bool _isAlerted;
     private Vector3 _lastKnownPosition;
 
@@ -32,14 +31,16 @@ public class Enemy : MonoBehaviour
     public Vector3 PlayerCenter => _playerCollider.bounds.center;
     public static event Action Killed;
 
+    protected EnemyAttack CurrentAttack { get; set; }
+
     private bool CanMove => _agent != null;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         _health = maxHealth;
         _player = FindAnyObjectByType<PlayerHealth>();
         _playerCollider = _player.GetComponent<Collider>();
-        _attack = GetComponent<EnemyAttack>();
+        CurrentAttack = GetComponent<EnemyAttack>();
         _agent = GetComponent<NavMeshAgent>();
 
         if (CanMove)
@@ -49,7 +50,7 @@ public class Enemy : MonoBehaviour
         }
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         if (_player == null || _player.Health <= 0)
         {
@@ -72,11 +73,11 @@ public class Enemy : MonoBehaviour
 
         float distance = Vector3.Distance(transform.position, _player.transform.position);
 
-        if (SeesPlayer && distance <= _attack.Range && _attack.CanAttack(_player))
+        if (SeesPlayer && distance <= CurrentAttack.Range && CurrentAttack.CanAttack(_player))
         {
             StopMoving();
             FacePlayer();
-            _attack.TryAttack(_player);
+            CurrentAttack.TryAttack(_player);
         }
         else if (CanMove)
         {
@@ -108,11 +109,19 @@ public class Enemy : MonoBehaviour
         return !Physics.Raycast(eyes, direction.normalized, distance, obstacleMask);
     }
 
-    private void StopMoving()
+    protected void StopMoving()
     {
         if (CanMove)
         {
             _agent.ResetPath();
+        }
+    }
+
+    protected void SetSpeed(float value)
+    {
+        if (CanMove)
+        {
+            _agent.speed = value;
         }
     }
 
@@ -155,7 +164,11 @@ public class Enemy : MonoBehaviour
 
     protected virtual void Die()
     {
-        lootTable?.TrySpawnLoot(transform.position);
+        if (lootTable != null)
+        {
+            lootTable.TrySpawnLoot(transform.position);
+        }
+
         Killed?.Invoke();
         Destroy(gameObject);
     }
