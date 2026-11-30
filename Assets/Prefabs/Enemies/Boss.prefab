@@ -423,6 +423,7 @@ GameObject:
   - component: {fileID: 546742551079411328}
   - component: {fileID: 3800850433253606027}
   - component: {fileID: 557842126787433373}
+  - component: {fileID: 1622500707676710179}
   m_Layer: 5
   m_Name: BossHealthBar
   m_TagString: Untagged
@@ -830,3 +831,26 @@ MonoBehaviour:
   muzzleFlashPrefab: {fileID: 8317736052146045479, guid: f675299b0c83e786d1711cbd2106119e, type: 3}
   impactPrefab: {fileID: 4060603841276129323, guid: e261e34a7b6bc3c62475263c78549014, type: 3}
   flashDuration: 0.05
+--- !u!114 &1622500707676710179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 323485542887531459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1280, y: 720}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0

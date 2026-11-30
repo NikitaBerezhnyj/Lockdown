@@ -80,7 +80,8 @@ public class InputManager : MonoBehaviour
 
     private void LateUpdate()
     {
-        _look.ProcessLook(Look);
+        bool isPointer = _inputSystem.Player.Look.activeControl?.device is Pointer;
+        _look.ProcessLook(Look, isPointer);
     }
 
     private void OnSprintPerformed(InputAction.CallbackContext context)

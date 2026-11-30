@@ -7,6 +7,8 @@ public class PauseScreen : MonoBehaviour
 {
     [SerializeField] private InputManager inputManager;
     [SerializeField] private Button resumeButton;
+    [SerializeField] private Button settingsButton;
+    [SerializeField] private SettingsScreen settingsScreen;
     [SerializeField] private Button mainMenuButton;
     [SerializeField] private Button quitButton;
     [SerializeField, SceneName] private string mainMenuScene;
@@ -19,6 +21,7 @@ public class PauseScreen : MonoBehaviour
     private void OnEnable()
     {
         resumeButton.onClick.AddListener(Hide);
+        settingsButton.onClick.AddListener(settingsScreen.Show);
         mainMenuButton.onClick.AddListener(OpenMainMenu);
         quitButton.onClick.AddListener(Quit);
     }
@@ -26,13 +29,14 @@ public class PauseScreen : MonoBehaviour
     private void OnDisable()
     {
         resumeButton.onClick.RemoveListener(Hide);
+        settingsButton.onClick.RemoveListener(settingsScreen.Show);
         mainMenuButton.onClick.RemoveListener(OpenMainMenu);
         quitButton.onClick.RemoveListener(Quit);
     }
 
     private void Update()
     {
-        if (EventSystem.current.currentSelectedGameObject == null)
+        if (!settingsScreen.IsOpen && EventSystem.current.currentSelectedGameObject == null)
         {
             EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
         }
@@ -54,6 +58,7 @@ public class PauseScreen : MonoBehaviour
 
     public void Hide()
     {
+        settingsScreen.Hide();
         EventSystem.current.SetSelectedGameObject(null);
         gameObject.SetActive(false);
 
