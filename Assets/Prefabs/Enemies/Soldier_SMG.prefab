@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3118585330317821856, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 7994916799249829564, guid: ef83c9c3e8f1e084da9568cc9e1fe4f1, type: 3}
     - target: {fileID: 3226366675299390549, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
       propertyPath: range
       value: 12
@@ -79,6 +83,14 @@ PrefabInstance:
     - target: {fileID: 4747639806304631424, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5223515183391510004, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 84a07b3dfaff9a140b5b26a1a3f06cf3, type: 2}
+    - target: {fileID: 7527235317128719040, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
