@@ -9,10 +9,13 @@ public class StoryScreen : MonoBehaviour
     [SerializeField] private TMP_Text storyText;
     [SerializeField, TextArea(3, 10)] private string[] pages;
     [SerializeField, Min(0.001f)] private float characterDelay = 0.04f;
-    [SerializeField] private string nextSceneName = "Level1";
+    [SerializeField, SceneName] private string nextSceneName = "Level1";
 
     private IEnumerator Start()
     {
+        storyText.text = "";
+        storyText.maxVisibleCharacters = 0;
+
         foreach (string page in pages)
         {
             yield return TypePage(page);
@@ -24,14 +27,19 @@ public class StoryScreen : MonoBehaviour
 
     private IEnumerator TypePage(string page)
     {
-        storyText.text = page;
-        storyText.maxVisibleCharacters = 0;
+        string separator = "\n\n";
+        bool hasPreviousText = !string.IsNullOrEmpty(storyText.text);
+        int previousCharacterCount = storyText.textInfo.characterCount;
+
+        storyText.text += (hasPreviousText ? separator : "") + page;
         storyText.ForceMeshUpdate();
 
-        int characterCount = storyText.textInfo.characterCount;
+        int totalCharacterCount = storyText.textInfo.characterCount;
+        int newCharacterCount = totalCharacterCount - previousCharacterCount;
+
         float elapsed = 0f;
 
-        while (storyText.maxVisibleCharacters < characterCount)
+        while (storyText.maxVisibleCharacters < totalCharacterCount)
         {
             yield return null;
 
@@ -41,12 +49,16 @@ public class StoryScreen : MonoBehaviour
             }
 
             elapsed += Time.deltaTime;
-            storyText.maxVisibleCharacters = Mathf.FloorToInt(elapsed / characterDelay);
+
+            int visibleNewCharacters = Mathf.FloorToInt(elapsed / characterDelay);
+            storyText.maxVisibleCharacters = Mathf.Min(
+                previousCharacterCount + visibleNewCharacters,
+                totalCharacterCount
+            );
         }
 
-        storyText.maxVisibleCharacters = characterCount;
+        storyText.maxVisibleCharacters = totalCharacterCount;
 
-        // So the press that skipped typing doesn't also advance the page
         yield return null;
     }
 

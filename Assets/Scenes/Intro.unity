@@ -629,7 +629,7 @@ MonoBehaviour:
   - You wake up on the cold floor of a small room. Your head hurts, and you don't remember how you got here.
   - 'A red light flashes above the door. A voice from the speaker repeats: "Warning. Facility lockdown. All exits are sealed."'
   - Something has gone wrong. The guards are attacking anyone they see, and no help is coming.
-  - 'You find a pistol and an old note: "The only way out is the main gate. The Warden has the key."'
+  - 'You find a pistol and an old note: "The main gate is guarded by the Warden. If you want to get out, you''ll have to defeat him."'
   - Fight your way through the facility. Defeat the Warden. Get out alive.
   characterDelay: 0.04
   nextSceneName: Level1
