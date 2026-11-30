@@ -14,8 +14,10 @@ public class Boss : Enemy
     [SerializeField] private float transitionDuration = 1.5f;
     [SerializeField] private float blinkInterval = 0.15f;
 
-    [Header("Colors")]
+    [Header("Visuals")]
     [SerializeField] private Renderer body;
+    [SerializeField] private MeshFilter bodyMesh;
+    [SerializeField] private Mesh phaseTwoMesh;
     [SerializeField] private Color phaseTwoColor = Color.red;
     [SerializeField] private Color windupColor = Color.yellow;
 
@@ -25,16 +27,18 @@ public class Boss : Enemy
 
     private bool _isPhaseTwo;
     private bool _isTransitioning;
+    private Color _normalColor;
 
     protected override void Awake()
     {
         base.Awake();
         CurrentAttack = shootAttack;
+        _normalColor = body.material.color;
     }
 
     protected override void Update()
     {
-        if (_isTransitioning || meleeAttack.IsSwinging)
+        if (_isTransitioning || meleeAttack.IsDashing)
         {
             StopMoving();
             return;
@@ -60,7 +64,7 @@ public class Boss : Enemy
 
     public void ShowWindup(bool isWindingUp)
     {
-        body.material.color = isWindingUp ? windupColor : phaseTwoColor;
+        body.material.color = isWindingUp ? windupColor : _normalColor;
     }
 
     protected override void Die()
@@ -75,18 +79,18 @@ public class Boss : Enemy
         _isTransitioning = true;
         onPhaseTwo.Invoke();
 
-        Color normalColor = body.material.color;
         bool isHighlighted = true;
 
         for (float time = 0f; time < transitionDuration; time += blinkInterval)
         {
-            body.material.color = isHighlighted ? phaseTwoColor : normalColor;
+            body.material.color = isHighlighted ? phaseTwoColor : _normalColor;
             isHighlighted = !isHighlighted;
 
             yield return new WaitForSeconds(blinkInterval);
         }
 
-        body.material.color = phaseTwoColor;
+        bodyMesh.sharedMesh = phaseTwoMesh;
+        body.material.color = _normalColor;
         CurrentAttack = meleeAttack;
         SetSpeed(phaseTwoSpeed);
         _isTransitioning = false;

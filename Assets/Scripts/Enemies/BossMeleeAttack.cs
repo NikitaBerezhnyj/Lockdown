@@ -4,17 +4,24 @@ using UnityEngine.AI;
 
 public class BossMeleeAttack : EnemyAttack
 {
-    [Header("Swing")]
+    [Header("Dash")]
+    [SerializeField] private float windupTime = 0.35f;
+    [SerializeField] private float dashSpeed = 18f;
+    [SerializeField] private float dashDuration = 0.4f;
+
+    [Header("Hit")]
     [SerializeField] private float damage = 25f;
-    [SerializeField] private float hitRange = 3.2f;
-    [SerializeField] private float windupTime = 0.45f;
-    [SerializeField] private float recoveryTime = 0.5f;
-    [SerializeField] private float knockbackSpeed = 12f;
+    [SerializeField] private float hitRange = 1.8f;
+    [SerializeField] private float knockbackSpeed = 16f;
+
+    [Header("Recovery")]
+    [SerializeField] private float hitRecoveryTime = 0.9f;
+    [SerializeField] private float missRecoveryTime = 0.2f;
 
     private Boss _boss;
     private NavMeshAgent _agent;
 
-    public bool IsSwinging { get; private set; }
+    public bool IsDashing { get; private set; }
 
     private void Awake()
     {
@@ -22,38 +29,64 @@ public class BossMeleeAttack : EnemyAttack
         _agent = GetComponent<NavMeshAgent>();
     }
 
-    protected override void Attack(PlayerHealth target)
+    public override bool CanAttack(PlayerHealth target)
     {
-        StartCoroutine(Swing(target));
+        return !_agent.Raycast(target.transform.position, out _);
     }
 
-    private IEnumerator Swing(PlayerHealth target)
+    protected override void Attack(PlayerHealth target)
     {
-        IsSwinging = true;
+        StartCoroutine(Dash(target));
+    }
+
+    private IEnumerator Dash(PlayerHealth target)
+    {
+        IsDashing = true;
         _agent.velocity = Vector3.zero;
         _boss.ShowWindup(true);
 
-        yield return new WaitForSeconds(windupTime);
+        for (float time = 0f; time < windupTime; time += Time.deltaTime)
+        {
+            transform.rotation = Quaternion.LookRotation(GetFlatOffset(target));
+            yield return null;
+        }
 
         _boss.ShowWindup(false);
-        TryHit(target);
 
-        yield return new WaitForSeconds(recoveryTime);
+        // The direction is locked here, so the player can dodge sideways.
+        Vector3 direction = transform.forward;
+        bool hasHit = false;
 
-        IsSwinging = false;
+        for (float time = 0f; time < dashDuration && !hasHit; time += Time.deltaTime)
+        {
+            _agent.Move(direction * (dashSpeed * Time.deltaTime));
+            hasHit = TryHit(target);
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(hasHit ? hitRecoveryTime : missRecoveryTime);
+
+        IsDashing = false;
     }
 
-    private void TryHit(PlayerHealth target)
+    private bool TryHit(PlayerHealth target)
     {
-        Vector3 offset = target.transform.position - transform.position;
-        offset.y = 0f;
+        Vector3 offset = GetFlatOffset(target);
 
         if (offset.magnitude > hitRange)
         {
-            return;
+            return false;
         }
 
         target.TakeDamage(damage);
         target.GetComponent<PlayerMovement>().ApplyKnockback(offset.normalized * knockbackSpeed);
+        return true;
+    }
+
+    private Vector3 GetFlatOffset(PlayerHealth target)
+    {
+        Vector3 offset = target.transform.position - transform.position;
+        offset.y = 0f;
+        return offset;
     }
 }
