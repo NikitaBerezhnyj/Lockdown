@@ -4034,6 +4034,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7340506978324150693, guid: d9d7f3a505626fa42ab6bd2cf4d2e660, type: 3}
+      propertyPath: m_ClearFlags
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 9066527304085828455, guid: d9d7f3a505626fa42ab6bd2cf4d2e660, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25

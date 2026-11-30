@@ -137,7 +137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7570b9a3f7ac4da43b35e99665abbd87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Breakable
-  health: 50
+  health: 10
   breakEffect: {fileID: 8771933660462168406, guid: 47f14f96b63d66a4883192883c56161a, type: 3}
   lootTable: {fileID: 11400000, guid: 5554b56d7f4783846a873ccaae4afa79, type: 2}
 --- !u!1001 &2854124465644105381

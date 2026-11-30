@@ -78,7 +78,7 @@ public class BossMeleeAttack : EnemyAttack
             return false;
         }
 
-        target.TakeDamage(damage);
+        target.TakeDamage(damage, transform.position);
         target.GetComponent<PlayerMovement>().ApplyKnockback(offset.normalized * knockbackSpeed);
         return true;
     }

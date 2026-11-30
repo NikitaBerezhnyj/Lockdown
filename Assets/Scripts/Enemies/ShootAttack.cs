@@ -77,7 +77,7 @@ public class ShootAttack : EnemyAttack
         }
 
         _nextMeleeTime = Time.time + meleeCooldown;
-        target.TakeDamage(meleeDamage);
+        target.TakeDamage(meleeDamage, transform.position);
     }
 
     private void CountBurstShot()
@@ -124,7 +124,7 @@ public class ShootAttack : EnemyAttack
 
         if (player != null)
         {
-            player.TakeDamage(shotDamage);
+            player.TakeDamage(shotDamage, transform.position);
             return;
         }
 

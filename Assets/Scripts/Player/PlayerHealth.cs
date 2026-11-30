@@ -25,6 +25,7 @@ public class PlayerHealth : MonoBehaviour
 
     public event Action Died;
     public event Action Changed;
+    public event Action<Vector3> Damaged;
 
     private void Awake()
     {
@@ -50,7 +51,7 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    public void TakeDamage(float amount)
+    public void TakeDamage(float amount, Vector3 sourcePosition)
     {
         if (_health <= 0 || amount <= 0)
         {
@@ -66,6 +67,7 @@ public class PlayerHealth : MonoBehaviour
 
         _health = Mathf.Max(_health - amount, 0);
         Changed?.Invoke();
+        Damaged?.Invoke(sourcePosition);
 
         if (_health <= 0)
         {

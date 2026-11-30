@@ -6,6 +6,6 @@ public class MeleeAttack : EnemyAttack
 
     protected override void Attack(PlayerHealth target)
     {
-        target.TakeDamage(damage);
+        target.TakeDamage(damage, transform.position);
     }
 }
