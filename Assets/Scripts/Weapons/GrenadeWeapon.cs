@@ -8,7 +8,7 @@ public class GrenadeWeapon : Weapon
     [SerializeField] private float weakThrowSpeed = 7f;
     [SerializeField] private float throwLift = 2.5f;
 
-    protected override bool HasAlternateFire => true;
+    public override bool HasAlternateFire => true;
 
     private void Awake()
     {

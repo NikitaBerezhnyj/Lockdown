@@ -17,7 +17,7 @@ public abstract class Weapon : MonoBehaviour
     public int CurrentAmmo => _state != null ? _state.MagazineAmmo : 0;
     public int ReserveAmmo => (_state != null && _ammoPool != null) ? _ammoPool.Get(_state.Data.AmmoType) : 0;
 
-    protected virtual bool HasAlternateFire => false;
+    public virtual bool HasAlternateFire => false;
 
     public void Initialize(WeaponState state, AmmoPool ammoPool, Camera playerCamera)
     {

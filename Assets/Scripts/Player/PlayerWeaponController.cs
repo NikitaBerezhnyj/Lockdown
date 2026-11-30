@@ -13,17 +13,27 @@ public class PlayerWeaponController : MonoBehaviour
     [SerializeField] private int startingAmmo = 24;
     [SerializeField] private WeaponData startingThrowable;
 
+    [Header("Aiming")]
+    [SerializeField] private float aimFieldOfView = 40f;
+    [SerializeField] private Vector3 aimOffset = new Vector3(-0.2f, 0.25f, 0f);
+    [SerializeField] private float aimSpeed = 12f;
+
     private const float AutoSwitchFireDelay = 0.5f;
 
     private PlayerInventory _inventory;
     private readonly Dictionary<WeaponState, Weapon> _instances = new Dictionary<WeaponState, Weapon>();
     private Weapon _currentWeapon;
+    private bool _isAiming;
+    private float _defaultFieldOfView;
+    private Vector3 _defaultHolderPosition;
 
     public Weapon CurrentWeapon => _currentWeapon;
 
     private void Awake()
     {
         _inventory = GetComponent<PlayerInventory>();
+        _defaultFieldOfView = playerCamera.fieldOfView;
+        _defaultHolderPosition = weaponHolder.localPosition;
     }
 
     private void OnEnable()
@@ -56,6 +66,16 @@ public class PlayerWeaponController : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        float targetFieldOfView = _isAiming ? aimFieldOfView : _defaultFieldOfView;
+        Vector3 targetPosition = _isAiming ? _defaultHolderPosition + aimOffset : _defaultHolderPosition;
+        float blend = aimSpeed * Time.deltaTime;
+
+        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFieldOfView, blend);
+        weaponHolder.localPosition = Vector3.Lerp(weaponHolder.localPosition, targetPosition, blend);
+    }
+
     public void SwitchWeapon(int direction)
     {
         int count = _inventory.State.Weapons.Count;
@@ -78,6 +98,8 @@ public class PlayerWeaponController : MonoBehaviour
         {
             return;
         }
+
+        _isAiming = alternateFire && !_currentWeapon.HasAlternateFire;
 
         if (fire)
         {
