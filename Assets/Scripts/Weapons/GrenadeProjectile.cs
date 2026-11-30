@@ -33,15 +33,15 @@ public class GrenadeProjectile : MonoBehaviour
         }
 
         Collider[] colliders = Physics.OverlapSphere(transform.position, explosionRadius);
-        var damagedEnemies = new HashSet<Enemy>();
+        var damagedTargets = new HashSet<IDamageable>();
 
         foreach (Collider col in colliders)
         {
-            Enemy enemy = col.GetComponentInParent<Enemy>();
+            IDamageable target = col.GetComponentInParent<IDamageable>();
 
-            if (enemy != null && damagedEnemies.Add(enemy))
+            if (target != null && damagedTargets.Add(target))
             {
-                enemy.TakeDamage(damage);
+                target.TakeDamage(damage);
             }
         }
 

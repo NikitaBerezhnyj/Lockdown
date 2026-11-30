@@ -22,11 +22,11 @@ public class PlayerKick : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, range, ~0, QueryTriggerInteraction.Ignore))
         {
-            Enemy enemy = hit.collider.GetComponentInParent<Enemy>();
+            IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
 
-            if (enemy != null)
+            if (target != null)
             {
-                enemy.TakeDamage(damage);
+                target.TakeDamage(damage);
             }
         }
     }

@@ -73,11 +73,11 @@ public abstract class Weapon : MonoBehaviour
     {
         Debug.Log($"Hit: {hit.collider.name}");
 
-        Enemy enemy = hit.collider.GetComponentInParent<Enemy>();
+        IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
 
-        if (enemy != null)
+        if (target != null)
         {
-            enemy.TakeDamage(damage);
+            target.TakeDamage(damage);
         }
     }
 

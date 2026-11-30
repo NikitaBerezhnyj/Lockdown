@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91c161fa9334411408f0bb64f8a2f82c, type: 3}
+  m_Name: CrateLootSMG
+  m_EditorClassIdentifier: Assembly-CSharp::LootTable
+  entries:
+  - pickupPrefab: {fileID: 3065188053560667896, guid: 29777fc7bc257af4094966ddb6e5bb03, type: 3}
+    weight: 35
+  - pickupPrefab: {fileID: 8616043246788613604, guid: 7d4c43c1e2b7dcb4cbb65a0409c52d87, type: 3}
+    weight: 28
+  - pickupPrefab: {fileID: 8917071631920558123, guid: 1d37499e6af8b92428798a36af656be7, type: 3}
+    weight: 22
+  - pickupPrefab: {fileID: 3356323480905646556, guid: 2e738a3ee97b0a34cac21a745c17a3f8, type: 3}
+    weight: 10
+  - pickupPrefab: {fileID: 8908156850872589588, guid: 7410f69bdb74c41478a35b30c82055cc, type: 3}
+    weight: 5
+  nothingWeight: 0
