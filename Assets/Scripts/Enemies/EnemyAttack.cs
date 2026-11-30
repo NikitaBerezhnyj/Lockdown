@@ -9,7 +9,6 @@ public abstract class EnemyAttack : MonoBehaviour
 
     public float Range => range;
 
-    // Чи може атакувати зараз (наприклад, дуло не всередині стіни)
     public virtual bool CanAttack(PlayerHealth target) => true;
 
     public void TryAttack(PlayerHealth target)

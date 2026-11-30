@@ -4,8 +4,8 @@ public class ShootAttack : EnemyAttack
 {
     [Header("Shooting")]
     [SerializeField] private Transform muzzle;
-    [SerializeField] private LayerMask obstacleMask; // стіни
-    [SerializeField] private LayerMask shotMask;     // стіни + гравець
+    [SerializeField] private LayerMask obstacleMask;
+    [SerializeField] private LayerMask shotMask;
     [SerializeField] private float shotDamage = 8f;
     [SerializeField] private int pellets = 1;
     [SerializeField, Range(0f, 0.5f)] private float spread = 0.05f;

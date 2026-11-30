@@ -50,7 +50,6 @@ public class PlayerWeaponController : MonoBehaviour
             _inventory.AddWeapon(startingWeapon, startingAmmo);
         }
 
-        // Owned from the start, but stays hidden until the player picks up ammo for it
         if (startingThrowable != null)
         {
             _inventory.AddWeapon(startingThrowable, 0);
@@ -112,7 +111,6 @@ public class PlayerWeaponController : MonoBehaviour
 
         SwitchWeapon(-1);
 
-        // So a still held trigger doesn't instantly fire the next weapon
         _currentWeapon.BlockFire(AutoSwitchFireDelay);
     }
 

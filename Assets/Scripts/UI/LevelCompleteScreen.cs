@@ -1,13 +1,15 @@
 using System;
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class LevelCompleteScreen : MonoBehaviour
 {
     [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private Text killsText;
-    [SerializeField] private Text timeText;
+    [SerializeField] private TMP_Text killsText;
+    [SerializeField] private TMP_Text timeText;
     [SerializeField] private Button restartButton;
     [SerializeField] private Button nextButton;
 
@@ -36,6 +38,14 @@ public class LevelCompleteScreen : MonoBehaviour
         nextButton.onClick.RemoveListener(Next);
     }
 
+    private void Update()
+    {
+        if (EventSystem.current.currentSelectedGameObject == null)
+        {
+            SelectDefaultButton();
+        }
+    }
+
     public void Show(string nextScene)
     {
         _nextScene = nextScene;
@@ -48,6 +58,14 @@ public class LevelCompleteScreen : MonoBehaviour
         Time.timeScale = 0f;
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+
+        SelectDefaultButton();
+    }
+
+    private void SelectDefaultButton()
+    {
+        Button button = nextButton.gameObject.activeSelf ? nextButton : restartButton;
+        EventSystem.current.SetSelectedGameObject(button.gameObject);
     }
 
     private void Next()

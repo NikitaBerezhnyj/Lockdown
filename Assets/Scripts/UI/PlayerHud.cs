@@ -44,7 +44,6 @@ public class PlayerHud : MonoBehaviour
         }
         else if (inputManager.enabled)
         {
-            // Input is disabled on the death and level complete screens, so no pause there
             pauseScreen.Show();
         }
     }

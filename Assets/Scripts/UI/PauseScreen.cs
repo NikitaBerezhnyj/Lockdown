@@ -32,7 +32,6 @@ public class PauseScreen : MonoBehaviour
 
     private void Update()
     {
-        // A gamepad can't navigate when nothing is selected (e.g. after a background click)
         if (EventSystem.current.currentSelectedGameObject == null)
         {
             EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
