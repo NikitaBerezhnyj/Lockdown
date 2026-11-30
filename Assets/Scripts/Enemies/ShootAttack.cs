@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class ShootAttack : EnemyAttack
 {
+    private const float MaxShotDistance = 100f;
+
     [Header("Shooting")]
     [SerializeField] private Transform muzzle;
     [SerializeField] private LayerMask obstacleMask;
@@ -9,12 +11,21 @@ public class ShootAttack : EnemyAttack
     [SerializeField] private float shotDamage = 8f;
     [SerializeField] private int pellets = 1;
     [SerializeField, Range(0f, 0.5f)] private float spread = 0.05f;
+    [SerializeField] private ShotEffects effects;
+
+    [Header("Burst")]
+    [SerializeField] private int shotsPerBurst;
+    [SerializeField] private float burstPause = 2f;
 
     [Header("Melee")]
     [SerializeField] private float meleeRange = 2f;
     [SerializeField] private float meleeDamage = 10f;
+    [SerializeField] private float meleeCooldown;
 
     private Enemy _enemy;
+    private int _shotsInBurst;
+    private float _burstResumeTime;
+    private float _nextMeleeTime;
 
     private void Awake()
     {
@@ -26,6 +37,11 @@ public class ShootAttack : EnemyAttack
         if (IsInMeleeRange(target))
         {
             return true;
+        }
+
+        if (Time.time < _burstResumeTime)
+        {
+            return false;
         }
 
         if (Physics.CheckSphere(muzzle.position, 0.1f, obstacleMask))
@@ -40,11 +56,12 @@ public class ShootAttack : EnemyAttack
     {
         if (IsInMeleeRange(target))
         {
-            target.TakeDamage(meleeDamage);
+            Strike(target);
             return;
         }
 
         Shoot();
+        CountBurstShot();
     }
 
     private bool IsInMeleeRange(PlayerHealth target)
@@ -52,23 +69,65 @@ public class ShootAttack : EnemyAttack
         return Vector3.Distance(transform.position, target.transform.position) <= meleeRange;
     }
 
+    private void Strike(PlayerHealth target)
+    {
+        if (Time.time < _nextMeleeTime)
+        {
+            return;
+        }
+
+        _nextMeleeTime = Time.time + meleeCooldown;
+        target.TakeDamage(meleeDamage);
+    }
+
+    private void CountBurstShot()
+    {
+        if (shotsPerBurst <= 0)
+        {
+            return;
+        }
+
+        _shotsInBurst++;
+
+        if (_shotsInBurst >= shotsPerBurst)
+        {
+            _shotsInBurst = 0;
+            _burstResumeTime = Time.time + burstPause;
+        }
+    }
+
     private void Shoot()
     {
         Vector3 aimDirection = (_enemy.PlayerCenter - muzzle.position).normalized;
 
+        effects.PlayMuzzleFlash();
+
         for (int i = 0; i < pellets; i++)
         {
             Vector3 direction = (aimDirection + Random.insideUnitSphere * spread).normalized;
-            Debug.DrawRay(muzzle.position, direction * 20f, Color.red, 0.2f);
 
-            if (Physics.Raycast(muzzle.position, direction, out RaycastHit hit, 100f, shotMask))
+            if (Physics.Raycast(muzzle.position, direction, out RaycastHit hit, MaxShotDistance, shotMask))
             {
-                PlayerHealth player = hit.collider.GetComponentInParent<PlayerHealth>();
-                if (player != null)
-                {
-                    player.TakeDamage(shotDamage);
-                }
+                ApplyHit(hit);
+                effects.PlayTracer(hit.point);
+            }
+            else
+            {
+                effects.PlayTracer(muzzle.position + direction * MaxShotDistance);
             }
         }
+    }
+
+    private void ApplyHit(RaycastHit hit)
+    {
+        PlayerHealth player = hit.collider.GetComponentInParent<PlayerHealth>();
+
+        if (player != null)
+        {
+            player.TakeDamage(shotDamage);
+            return;
+        }
+
+        effects.PlayImpact(hit);
     }
 }

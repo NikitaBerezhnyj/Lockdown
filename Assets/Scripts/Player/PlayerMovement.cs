@@ -11,8 +11,12 @@ public class PlayerMovement : MonoBehaviour
     [Header("Jump")]
     [SerializeField] private float jumpHeight = 3f;
 
+    [Header("Knockback")]
+    [SerializeField] private float knockbackDeceleration = 40f;
+
     private bool _isGrounded = false;
     private Vector3 _playerVelocity;
+    private Vector3 _knockbackVelocity;
     private float _boostMultiplier = 1f;
     private float _boostTimer;
 
@@ -58,8 +62,10 @@ public class PlayerMovement : MonoBehaviour
             _playerVelocity.y = -2f;
         }
 
-        Vector3 finalVelocity = moveDirection + Vector3.up * _playerVelocity.y;
+        Vector3 finalVelocity = moveDirection + _knockbackVelocity + Vector3.up * _playerVelocity.y;
         _controller.Move(finalVelocity * Time.deltaTime);
+
+        _knockbackVelocity = Vector3.MoveTowards(_knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
     }
 
     public void Jump()
@@ -68,6 +74,11 @@ public class PlayerMovement : MonoBehaviour
         {
             _playerVelocity.y = Mathf.Sqrt(jumpHeight * -2.0f * gravity);
         }
+    }
+
+    public void ApplyKnockback(Vector3 velocity)
+    {
+        _knockbackVelocity = velocity;
     }
 
     public void ApplySpeedBoost(float multiplier, float duration)

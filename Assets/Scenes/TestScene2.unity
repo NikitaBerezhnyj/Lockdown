@@ -228,6 +228,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: WallHigh
       objectReference: {fileID: 0}
+    - target: {fileID: 5128094385310645187, guid: e3d1a5cab7280314bb24e7a8f59e4070, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5128094385310645187, guid: e3d1a5cab7280314bb24e7a8f59e4070, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5128094385310645187, guid: e3d1a5cab7280314bb24e7a8f59e4070, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
