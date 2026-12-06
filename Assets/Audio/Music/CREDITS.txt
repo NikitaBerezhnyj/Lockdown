@@ -1,0 +1,7 @@
+MUSIC CREDITS
+
+MainMenu
+  "Sci-Fi Ambient - Crashed Ship" by Ted Kerr
+  https://opengameart.org/content/sci-fi-ambient-crashed-ship
+  License: CC BY 3.0, http://creativecommons.org/licenses/by/3.0/
+  Re-encoded by the C-Dogs SDL project.
