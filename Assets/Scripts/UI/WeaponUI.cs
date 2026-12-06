@@ -1,10 +1,10 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class WeaponUI : MonoBehaviour
 {
     [SerializeField] private PlayerWeaponController weaponController;
-    [SerializeField] private Text ammoText;
+    [SerializeField] private TMP_Text ammoText;
 
     private void Update()
     {

@@ -9,7 +9,12 @@ public class StoryScreen : MonoBehaviour
     [SerializeField] private TMP_Text storyText;
     [SerializeField, TextArea(3, 10)] private string[] pages;
     [SerializeField, Min(0.001f)] private float characterDelay = 0.04f;
+    [SerializeField] private AudioClip[] keySounds;
     [SerializeField, SceneName] private string nextSceneName = "Level1";
+
+    private const float KeySoundInterval = 0.14f;
+
+    private float _nextKeySoundTime;
 
     private IEnumerator Start()
     {
@@ -55,11 +60,24 @@ public class StoryScreen : MonoBehaviour
                 previousCharacterCount + visibleNewCharacters,
                 totalCharacterCount
             );
+
+            PlayKeySound();
         }
 
         storyText.maxVisibleCharacters = totalCharacterCount;
 
         yield return null;
+    }
+
+    private void PlayKeySound()
+    {
+        if (Time.time < _nextKeySoundTime)
+        {
+            return;
+        }
+
+        _nextKeySoundTime = Time.time + KeySoundInterval;
+        Sound.Play(keySounds[Random.Range(0, keySounds.Length)]);
     }
 
     private static bool IsConfirmPressed()

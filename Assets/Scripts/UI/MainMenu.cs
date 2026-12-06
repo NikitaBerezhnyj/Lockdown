@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -22,6 +23,19 @@ public class MainMenu : MonoBehaviour
         playButton.onClick.RemoveListener(Play);
         settingsButton.onClick.RemoveListener(settingsScreen.Show);
         quitButton.onClick.RemoveListener(Quit);
+    }
+
+    private void Update()
+    {
+        if (settingsScreen.IsOpen && IsCancelPressed())
+        {
+            settingsScreen.Hide();
+        }
+    }
+
+    private static bool IsCancelPressed()
+    {
+        return Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
     }
 
     private void Play()

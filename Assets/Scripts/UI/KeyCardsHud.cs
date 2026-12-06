@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class KeyCardsHud : MonoBehaviour
 {
     [SerializeField] private PlayerKeyCards keyCards;
-    [SerializeField] private Text label;
+    [SerializeField] private TMP_Text label;
 
     private void OnEnable()
     {

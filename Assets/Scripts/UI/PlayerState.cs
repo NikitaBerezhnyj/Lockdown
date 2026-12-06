@@ -1,11 +1,11 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class PlayerState : MonoBehaviour
 {
     [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private Text healthText;
-    [SerializeField] private Text armorText;
+    [SerializeField] private TMP_Text healthText;
+    [SerializeField] private TMP_Text armorText;
 
     private void Update()
     {

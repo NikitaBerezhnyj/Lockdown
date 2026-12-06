@@ -170,7 +170,7 @@ MonoBehaviour:
   m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ReferenceResolution: {x: 1280, y: 720}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0.5
   m_PhysicalUnit: 3
@@ -312,6 +312,7 @@ GameObject:
   - component: {fileID: 1569683245}
   - component: {fileID: 1569683247}
   - component: {fileID: 1569683246}
+  - component: {fileID: 360000001}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -360,15 +361,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: New Text
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5b0f1bf3ad76e8ad14ee9734aa30c982, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 5b0f1bf3ad76e8ad14ee9734aa30c982, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+    rgba: 4290236888
+  m_fontColor: {r: 0.85, g: 0.82, b: 0.72, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -385,8 +386,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 48
-  m_fontSizeBase: 48
+  m_fontSize: 38
+  m_fontSizeBase: 38
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -424,7 +425,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 37.758972, y: 56.63867, z: 68.86389, w: 44.838837}
+  m_margin: {x: 72, y: 60, z: 72, w: 48}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -634,8 +635,26 @@ MonoBehaviour:
   - You survived.
   - Whatever happened here, the nightmare is over.
   - For now.
+  keySounds:
+  - {fileID: 8300000, guid: 4dc0df89b179ed49706f9afe83b237a2, type: 3}
+  - {fileID: 8300000, guid: 22e4cdbad5a3ab1bca32bae39f51843b, type: 3}
+  - {fileID: 8300000, guid: 0774946b4fa5aec6c5087babf68194fe, type: 3}
   characterDelay: 0.04
   nextSceneName: MainMenu
+--- !u!114 &360000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1569683244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b97ff444a7541ec15d457582c87749, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedElement
+  theme: {fileID: 11400000, guid: 34d00bea27ff52a87acd22bbe33c0faa, type: 2}
+  style: 3
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

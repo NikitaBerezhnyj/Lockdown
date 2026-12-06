@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35de78d1204634470daa19e11eae0657, type: 3}
+  m_Name: UITheme
+  m_EditorClassIdentifier: Assembly-CSharp::UITheme
+  titleFont: {fileID: 11400000, guid: 7196e7ee14f934cba0d3543db0fc19dd, type: 2}
+  textFont: {fileID: 11400000, guid: 5b0f1bf3ad76e8ad14ee9734aa30c982, type: 2}
+  textColor: {r: 0.85, g: 0.82, b: 0.72, a: 1}
+  logoSize: 112
+  titleSize: 72
+  labelSize: 30
+  buttonSize: {x: 360, y: 60}
+  button: {fileID: 21300000, guid: 50b30ad09da66a093d32ae3aaba9caac, type: 3}
+  buttonSelected: {fileID: 21300000, guid: 36d5bf97448229c62560b3cea07d492d, type: 3}
+  buttonPressed: {fileID: 21300000, guid: aa0d567133d3abcc6368fd2f3cbb4c07, type: 3}
+  screen: {fileID: 21300000, guid: 4742e2c5c6e280a7e60d4f5a4430995c, type: 3}
+  panel: {fileID: 21300000, guid: e399583f82d7c3f559a54fb9fee1a354, type: 3}
+  bar: {fileID: 21300000, guid: d8422d02c89049d9553a77d5f03c4b13, type: 3}
+  barHandle: {fileID: 21300000, guid: 98f4f26f4b11c7062d98ef6b98851a70, type: 3}
+  barFillColor: {r: 0.62, g: 0.14, b: 0.1, a: 1}
+  selectSound: {fileID: 8300000, guid: e4394ed36d0548331287943bbd6382f9, type: 3}
+  clickSound: {fileID: 8300000, guid: 83123420df39d6c2c1f7aaa35e4f8781, type: 3}

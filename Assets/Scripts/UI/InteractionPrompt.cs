@@ -1,9 +1,9 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class InteractionPrompt : MonoBehaviour
 {
-    [SerializeField] private Text promptText;
+    [SerializeField] private TMP_Text promptText;
 
     public void Show(string message)
     {
