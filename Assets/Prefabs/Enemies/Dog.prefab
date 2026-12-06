@@ -222,6 +222,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   lootTable: {fileID: 11400000, guid: d3117f179934f894a856461542263b2c, type: 2}
+  alertSound: {fileID: 8300000, guid: 70d8ac0fdbb2be93db6626cd90dc36ba, type: 3}
+  deathSound: {fileID: 8300000, guid: d6d4f2f567a29083a4d2841af2bd2b2f, type: 3}
 --- !u!114 &8639430436581656125
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,3 +239,4 @@ MonoBehaviour:
   range: 1.5
   cooldown: 1
   damage: 10
+  attackSound: {fileID: 8300000, guid: b039ddc348fe61a4a8b32fe19230a38d, type: 3}

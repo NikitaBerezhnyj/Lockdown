@@ -22,6 +22,10 @@ public class ShootAttack : EnemyAttack
     [SerializeField] private float meleeDamage = 10f;
     [SerializeField] private float meleeCooldown;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioClip shotSound;
+    [SerializeField] private AudioClip strikeSound;
+
     private Enemy _enemy;
     private int _shotsInBurst;
     private float _burstResumeTime;
@@ -77,6 +81,7 @@ public class ShootAttack : EnemyAttack
         }
 
         _nextMeleeTime = Time.time + meleeCooldown;
+        Sound.PlayAt(strikeSound, transform.position);
         target.TakeDamage(meleeDamage, transform.position);
     }
 
@@ -101,6 +106,7 @@ public class ShootAttack : EnemyAttack
         Vector3 aimDirection = (_enemy.PlayerCenter - muzzle.position).normalized;
 
         effects.PlayMuzzleFlash();
+        Sound.PlayAt(shotSound, muzzle.position);
 
         for (int i = 0; i < pellets; i++)
         {

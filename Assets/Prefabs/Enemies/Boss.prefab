@@ -145,6 +145,7 @@ GameObject:
   - component: {fileID: 1336358745788436716}
   - component: {fileID: 1496844980958361410}
   - component: {fileID: 1596670214807070479}
+  - component: {fileID: 3620000000000000001}
   m_Layer: 5
   m_Name: Name
   m_TagString: Untagged
@@ -201,15 +202,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: THE WARDEN
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 5b0f1bf3ad76e8ad14ee9734aa30c982, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 5b0f1bf3ad76e8ad14ee9734aa30c982, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294242798
-  m_fontColor: {r: 0.933333, g: 0.945098, b: 0.956863, a: 1}
+    rgba: 4290236888
+  m_fontColor: {r: 0.85, g: 0.82, b: 0.72, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -226,17 +227,17 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
-  m_fontSizeBase: 24
+  m_fontSize: 32
+  m_fontSizeBase: 32
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
-  m_characterSpacing: 8
+  m_characterSpacing: 0
   m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
@@ -282,6 +283,7 @@ GameObject:
   - component: {fileID: 2573707806384984558}
   - component: {fileID: 4433910590977862842}
   - component: {fileID: 1145687443208330002}
+  - component: {fileID: 3620000000000000003}
   m_Layer: 5
   m_Name: Fill
   m_TagString: Untagged
@@ -329,7 +331,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.878431, g: 0.32549, b: 0.227451, a: 1}
+  m_Color: {r: 0.62, g: 0.14, b: 0.1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -360,6 +362,7 @@ GameObject:
   - component: {fileID: 3649689463126229471}
   - component: {fileID: 3226366675299390549}
   - component: {fileID: 408391094477106049}
+  - component: {fileID: 3700000000000000001}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -439,7 +442,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8e7801998bf50f94af165b279c4ecb2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
-  maxHealth: 1200
+  maxHealth: 1000
   speed: 2.5
   viewDistance: 40
   viewAngle: 360
@@ -465,6 +468,10 @@ MonoBehaviour:
   onDeath:
     m_PersistentCalls:
       m_Calls: []
+  alertSound: {fileID: 8300000, guid: 6d5983bdce9989d1090ed49dc7e9108b, type: 3}
+  deathSound: {fileID: 8300000, guid: 0949a2333fe371fd3162706a5fffcbc5, type: 3}
+  roarSound: {fileID: 8300000, guid: 4e17876fe4e2f25d60efaa8a356f1255, type: 3}
+  alarm: {fileID: 3700000000000000001}
 --- !u!114 &3226366675299390549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,13 +495,15 @@ MonoBehaviour:
     m_Bits: 192
   shotDamage: 4
   pellets: 1
-  spread: 0.06
+  spread: 0.07
   effects: {fileID: 6690314343461224043}
-  shotsPerBurst: 12
-  burstPause: 2
+  shotsPerBurst: 10
+  burstPause: 2.2
   meleeRange: 2.5
-  meleeDamage: 15
+  meleeDamage: 12
   meleeCooldown: 1.2
+  shotSound: {fileID: 8300000, guid: 69c782ce38307835cc1eeaa01b8be449, type: 3}
+  strikeSound: {fileID: 8300000, guid: 7d54635913c8c7f5e758576cd58e1981, type: 3}
 --- !u!114 &408391094477106049
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -509,14 +518,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BossMeleeAttack
   range: 6
   cooldown: 0
-  windupTime: 0.35
-  dashSpeed: 18
-  dashDuration: 0.4
-  damage: 25
-  hitRange: 1.8
+  windupTime: 0.5
+  aimLockTime: 0.15
+  dashSpeed: 24
+  dashDuration: 0.55
+  damage: 20
+  hitRange: 1.6
   knockbackSpeed: 16
-  hitRecoveryTime: 0.9
-  missRecoveryTime: 0.2
+  hitRecoveryTime: 1.1
+  missRecoveryTime: 0.5
+  dashSound: {fileID: 8300000, guid: 760c84d51c0439e01d0328ea77ad5bb1, type: 3}
+  hitSound: {fileID: 8300000, guid: 7d54635913c8c7f5e758576cd58e1981, type: 3}
 --- !u!1 &4059525059412218161
 GameObject:
   m_ObjectHideFlags: 0
@@ -565,6 +577,7 @@ GameObject:
   - component: {fileID: 2214176178511706168}
   - component: {fileID: 333543019116622490}
   - component: {fileID: 2652082191358467253}
+  - component: {fileID: 3620000000000000002}
   m_Layer: 5
   m_Name: Background
   m_TagString: Untagged
@@ -613,15 +626,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.070588, g: 0.086275, b: 0.105882, a: 0.88}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
+  m_Sprite: {fileID: 21300000, guid: d8422d02c89049d9553a77d5f03c4b13, type: 3}
+  m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -768,3 +781,142 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3620000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2745968991777034539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b97ff444a7541ec15d457582c87749, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedElement
+  theme: {fileID: 11400000, guid: 34d00bea27ff52a87acd22bbe33c0faa, type: 2}
+  style: 3
+--- !u!114 &3620000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4073791935074137752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b97ff444a7541ec15d457582c87749, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedElement
+  theme: {fileID: 11400000, guid: 34d00bea27ff52a87acd22bbe33c0faa, type: 2}
+  style: 7
+--- !u!114 &3620000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3534627814067870537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b97ff444a7541ec15d457582c87749, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThemedElement
+  theme: {fileID: 11400000, guid: 34d00bea27ff52a87acd22bbe33c0faa, type: 2}
+  style: 8
+--- !u!82 &3700000000000000001
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3767350677964326517}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: bd49d3a8d29bfbe1b0bda304d09acc24, type: 3}
+  m_Resource: {fileID: 8300000, guid: bd49d3a8d29bfbe1b0bda304d09acc24, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.2
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 0
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4

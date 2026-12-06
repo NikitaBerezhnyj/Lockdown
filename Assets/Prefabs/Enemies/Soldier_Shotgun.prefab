@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 5693307693567947294, guid: 7569c3711a50a3a44b3aac7b3cee6ad4, type: 3}
     - target: {fileID: 3226366675299390549, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
       propertyPath: range
-      value: 8
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3226366675299390549, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
       propertyPath: spread
@@ -92,6 +92,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1.07
       objectReference: {fileID: 0}
+    - target: {fileID: 3226366675299390549, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
+      propertyPath: shotSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 91167c96eb22ef2c8fc55a3eda85945f, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

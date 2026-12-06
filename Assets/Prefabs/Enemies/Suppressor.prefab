@@ -110,7 +110,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3649689463126229471, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
       propertyPath: viewDistance
-      value: 15
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 3649689463126229471, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
       propertyPath: attackCooldown
@@ -188,6 +188,10 @@ PrefabInstance:
       propertyPath: m_LocalScale.z
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 3226366675299390549, guid: 400eac5085d7b1e4293100f8b97f1e4f, type: 3}
+      propertyPath: shotSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 69c782ce38307835cc1eeaa01b8be449, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -21,6 +21,10 @@ public class Boss : Enemy
     [SerializeField] private Color phaseTwoColor = Color.red;
     [SerializeField] private Color windupColor = Color.yellow;
 
+    [Header("Second Phase Sounds")]
+    [SerializeField] private AudioClip roarSound;
+    [SerializeField] private AudioSource alarm;
+
     [Header("Events")]
     [SerializeField] private UnityEvent onPhaseTwo;
     [SerializeField] private UnityEvent onDeath;
@@ -77,6 +81,8 @@ public class Boss : Enemy
     {
         _isPhaseTwo = true;
         _isTransitioning = true;
+        Sound.Play(roarSound);
+        alarm.Play();
         onPhaseTwo.Invoke();
 
         bool isHighlighted = true;

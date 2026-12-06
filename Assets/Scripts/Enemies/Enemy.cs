@@ -13,9 +13,19 @@ public class Enemy : MonoBehaviour, IDamageable
     [SerializeField, Range(10f, 360f)] private float viewAngle = 120f;
     [SerializeField] private float eyeHeight = 1f;
     [SerializeField] private LayerMask obstacleMask;
+    [SerializeField] private float reactionTime = 0.3f;
 
     [Header("Loot")]
     [SerializeField] private LootTable lootTable;
+
+    [Header("Sounds")]
+    [SerializeField] private AudioClip alertSound;
+    [SerializeField] private AudioClip hurtSound;
+    [SerializeField] private AudioClip deathSound;
+
+    private const float HurtSoundInterval = 0.4f;
+    private const float SightRadius = 0.15f;
+    private const float AimAngle = 25f;
 
     private float _health;
     private PlayerHealth _player;
@@ -23,6 +33,8 @@ public class Enemy : MonoBehaviour, IDamageable
     private NavMeshAgent _agent;
     private bool _isAlerted;
     private Vector3 _lastKnownPosition;
+    private float _nextHurtSoundTime;
+    private float _attackAllowedTime;
 
     public float Health => _health;
     public float MaxHealth => maxHealth;
@@ -62,8 +74,12 @@ public class Enemy : MonoBehaviour, IDamageable
 
         if (SeesPlayer)
         {
-            _isAlerted = true;
-            _lastKnownPosition = _player.transform.position;
+            if (!_isAlerted)
+            {
+                Sound.PlayAt(alertSound, transform.position);
+            }
+
+            Alert();
         }
 
         if (!_isAlerted)
@@ -77,7 +93,11 @@ public class Enemy : MonoBehaviour, IDamageable
         {
             StopMoving();
             FacePlayer();
-            CurrentAttack.TryAttack(_player);
+
+            if (Time.time >= _attackAllowedTime && IsFacingPlayer())
+            {
+                CurrentAttack.TryAttack(_player);
+            }
         }
         else if (CanMove)
         {
@@ -88,6 +108,17 @@ public class Enemy : MonoBehaviour, IDamageable
                 _isAlerted = false;
             }
         }
+    }
+
+    private void Alert()
+    {
+        if (!_isAlerted)
+        {
+            _isAlerted = true;
+            _attackAllowedTime = Time.time + reactionTime;
+        }
+
+        _lastKnownPosition = _player.transform.position;
     }
 
     private bool CanSeePlayer()
@@ -106,7 +137,8 @@ public class Enemy : MonoBehaviour, IDamageable
             return false;
         }
 
-        return !Physics.Raycast(eyes, direction.normalized, distance, obstacleMask);
+        // Thicker than a ray, so a player who can barely see the enemy is not seen either.
+        return !Physics.SphereCast(eyes, SightRadius, direction.normalized, out _, distance, obstacleMask);
     }
 
     protected void StopMoving()
@@ -144,6 +176,19 @@ public class Enemy : MonoBehaviour, IDamageable
         transform.rotation = Quaternion.Slerp(transform.rotation, target, 10f * Time.deltaTime);
     }
 
+    private bool IsFacingPlayer()
+    {
+        if (!CanMove)
+        {
+            return true;
+        }
+
+        Vector3 flat = _player.transform.position - transform.position;
+        flat.y = 0f;
+
+        return Vector3.Angle(transform.forward, flat) <= AimAngle;
+    }
+
     public virtual void TakeDamage(float damageAmount)
     {
         if (_health <= 0)
@@ -153,17 +198,33 @@ public class Enemy : MonoBehaviour, IDamageable
 
         _health = Mathf.Max(_health - damageAmount, 0f);
 
-        _isAlerted = true;
-        _lastKnownPosition = _player.transform.position;
+        Alert();
 
         if (_health <= 0)
         {
             Die();
         }
+        else
+        {
+            PlayHurtSound();
+        }
+    }
+
+    private void PlayHurtSound()
+    {
+        if (Time.time < _nextHurtSoundTime)
+        {
+            return;
+        }
+
+        _nextHurtSoundTime = Time.time + HurtSoundInterval;
+        Sound.PlayAt(hurtSound, transform.position);
     }
 
     protected virtual void Die()
     {
+        Sound.PlayAt(deathSound, transform.position);
+
         if (lootTable != null)
         {
             lootTable.TrySpawnLoot(transform.position);

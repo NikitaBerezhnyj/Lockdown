@@ -126,13 +126,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Soldier
   maxHealth: 100
   speed: 3
-  viewDistance: 15
+  viewDistance: 18
   viewAngle: 120
   eyeHeight: 1
   obstacleMask:
     serializedVersion: 2
     m_Bits: 64
   lootTable: {fileID: 11400000, guid: 19c9aa73917c7e24a943bcec1cd56b28, type: 2}
+  alertSound: {fileID: 8300000, guid: 6d5983bdce9989d1090ed49dc7e9108b, type: 3}
+  hurtSound: {fileID: 8300000, guid: 8b454dbcbb3517d1186ec45811c301f3, type: 3}
+  deathSound: {fileID: 8300000, guid: 3dedf7a96c4395028626b3b169e785b3, type: 3}
 --- !u!114 &3226366675299390549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97f9a6bd263177d428b4fe2e47ad9f0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShootAttack
-  range: 10
+  range: 13
   cooldown: 1.2
   muzzle: {fileID: 7527235317128719040}
   obstacleMask:
@@ -163,6 +166,8 @@ MonoBehaviour:
   meleeRange: 2
   meleeDamage: 10
   meleeCooldown: 0
+  shotSound: {fileID: 8300000, guid: a8e70fbd86649e92a072d251ee9ae04d, type: 3}
+  strikeSound: {fileID: 8300000, guid: 7d54635913c8c7f5e758576cd58e1981, type: 3}
 --- !u!1 &4428717263377609624
 GameObject:
   m_ObjectHideFlags: 0
