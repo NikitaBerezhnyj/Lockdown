@@ -111,3 +111,4 @@ MonoBehaviour:
   throwSpeed: 16
   weakThrowSpeed: 7
   throwLift: 2.5
+  fireSound: {fileID: 8300000, guid: 052fe3888c5f1d7e706f1090ba33d179, type: 3}

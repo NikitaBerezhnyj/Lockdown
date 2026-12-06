@@ -18,6 +18,10 @@ public class PlayerKick : MonoBehaviour
     [SerializeField] private Vector3 strikeOffset = new Vector3(-0.5f, -0.15f, 0.5f);
     [SerializeField] private Vector3 strikeRotation = new Vector3(5f, -25f, 30f);
 
+    [Header("Sounds")]
+    [SerializeField] private AudioClip swingSound;
+    [SerializeField] private AudioClip hitSound;
+
     private PlayerWeaponController _weaponController;
     private float _nextKickTime;
 
@@ -52,6 +56,7 @@ public class PlayerKick : MonoBehaviour
         Quaternion restRotation = model.localRotation;
 
         yield return MoveTo(model, restPosition + windupOffset, Quaternion.Euler(windupRotation) * restRotation, windupTime);
+        Sound.Play(swingSound);
         yield return MoveTo(model, restPosition + strikeOffset, Quaternion.Euler(strikeRotation) * restRotation, strikeTime);
 
         Hit();
@@ -83,6 +88,8 @@ public class PlayerKick : MonoBehaviour
 
         if (Physics.Raycast(ray, out RaycastHit hit, range, ~0, QueryTriggerInteraction.Ignore))
         {
+            Sound.Play(hitSound);
+
             IDamageable target = hit.collider.GetComponentInParent<IDamageable>();
 
             if (target != null)

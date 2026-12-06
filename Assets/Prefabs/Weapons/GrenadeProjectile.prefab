@@ -157,3 +157,4 @@ MonoBehaviour:
   explosionRadius: 5
   damage: 100
   explosionEffect: {fileID: 8202607893744866269, guid: e2e9f97c53d287abf9ad031b107b4401, type: 3}
+  explosionSound: {fileID: 8300000, guid: d4dbce34aefcb9da25a6fa24ad47dac2, type: 3}

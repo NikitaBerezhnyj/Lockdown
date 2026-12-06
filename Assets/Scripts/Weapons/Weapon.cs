@@ -7,6 +7,13 @@ public abstract class Weapon : MonoBehaviour
     [SerializeField] protected float fireRate = 0.2f;
     [SerializeField] private bool autoReload;
 
+    [Header("Sounds")]
+    [SerializeField] private AudioClip fireSound;
+    [SerializeField] private AudioClip reloadSound;
+    [SerializeField] private AudioClip emptySound;
+
+    private const float EmptySoundInterval = 0.4f;
+
     private WeaponState _state;
     private AmmoPool _ammoPool;
     private float _nextFireTime;
@@ -30,6 +37,7 @@ public abstract class Weapon : MonoBehaviour
     {
         if (!CanFire())
         {
+            PlayEmptySound();
             return;
         }
 
@@ -58,8 +66,20 @@ public abstract class Weapon : MonoBehaviour
         return Time.time >= _nextFireTime && _state != null && _state.MagazineAmmo > 0;
     }
 
+    private void PlayEmptySound()
+    {
+        if (Time.time < _nextFireTime)
+        {
+            return;
+        }
+
+        _nextFireTime = Time.time + EmptySoundInterval;
+        Sound.Play(emptySound);
+    }
+
     private void SpendShot()
     {
+        Sound.Play(fireSound);
         _state.MagazineAmmo--;
         _nextFireTime = Time.time + fireRate;
 
@@ -109,7 +129,15 @@ public abstract class Weapon : MonoBehaviour
             return;
         }
 
-        _state.MagazineAmmo += _ammoPool.Take(_state.Data.AmmoType, missing);
+        int loaded = _ammoPool.Take(_state.Data.AmmoType, missing);
+
+        if (loaded <= 0)
+        {
+            return;
+        }
+
+        _state.MagazineAmmo += loaded;
+        Sound.Play(reloadSound);
     }
 
     protected abstract void Fire();

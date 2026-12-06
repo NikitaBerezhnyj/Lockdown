@@ -23,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController _controller;
 
     public event Action<bool> SpeedBoostChanged;
+    public event Action Jumped;
 
     private void Start()
     {
@@ -63,7 +64,12 @@ public class PlayerMovement : MonoBehaviour
         }
 
         Vector3 finalVelocity = moveDirection + _knockbackVelocity + Vector3.up * _playerVelocity.y;
-        _controller.Move(finalVelocity * Time.deltaTime);
+        CollisionFlags collision = _controller.Move(finalVelocity * Time.deltaTime);
+
+        if ((collision & CollisionFlags.Above) != 0 && _playerVelocity.y > 0f)
+        {
+            _playerVelocity.y = 0f;
+        }
 
         _knockbackVelocity = Vector3.MoveTowards(_knockbackVelocity, Vector3.zero, knockbackDeceleration * Time.deltaTime);
     }
@@ -73,6 +79,7 @@ public class PlayerMovement : MonoBehaviour
         if (_isGrounded)
         {
             _playerVelocity.y = Mathf.Sqrt(jumpHeight * -2.0f * gravity);
+            Jumped?.Invoke();
         }
     }
 
