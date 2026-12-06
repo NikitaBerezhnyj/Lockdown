@@ -5,6 +5,7 @@ public class Breakable : MonoBehaviour, IDamageable
     [SerializeField] private float health = 50f;
     [SerializeField] private GameObject breakEffect;
     [SerializeField] private LootTable lootTable;
+    [SerializeField] private AudioClip breakSound;
 
     public void TakeDamage(float damageAmount)
     {
@@ -23,6 +24,7 @@ public class Breakable : MonoBehaviour, IDamageable
 
     private void Break()
     {
+        Sound.PlayAt(breakSound, transform.position);
         Instantiate(breakEffect, transform.position, Quaternion.identity);
 
         if (lootTable != null)

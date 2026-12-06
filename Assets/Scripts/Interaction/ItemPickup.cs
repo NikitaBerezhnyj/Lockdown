@@ -3,6 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(Collider))]
 public abstract class ItemPickup : MonoBehaviour
 {
+    [SerializeField] private AudioClip pickupSound;
+
     private void Awake()
     {
         GetComponent<Collider>().isTrigger = true;
@@ -19,6 +21,7 @@ public abstract class ItemPickup : MonoBehaviour
 
         Debug.Log($"Picked {gameObject.name}");
         Collect(inventory);
+        Sound.Play(pickupSound);
         Destroy(gameObject);
     }
 

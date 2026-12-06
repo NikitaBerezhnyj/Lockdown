@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Wall
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: 0b6e9c54ed275f97c3b418ec627af90d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -19,16 +19,15 @@ Material:
   m_CustomRenderQueue: -1
   stringTagMap:
     RenderType: Opaque
-  disabledShaderPasses:
-  - MOTIONVECTORS
+  disabledShaderPasses: []
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
         m_Texture: {fileID: 2800000, guid: 78b7c389aa9404942903acd5f7fc599c, type: 3}
-        m_Scale: {x: 5, y: 2}
-        m_Offset: {x: 0, y: 0}
+        m_Scale: {x: 0.5714286, y: 0.5714286}
+        m_Offset: {x: 0, y: 0.85714287}
     - _BumpMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -51,8 +50,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 78b7c389aa9404942903acd5f7fc599c, type: 3}
-        m_Scale: {x: 5, y: 2}
-        m_Offset: {x: 0, y: 0}
+        m_Scale: {x: 0.5714286, y: 0.5714286}
+        m_Offset: {x: 0, y: 0.85714287}
     - _MetallicGlossMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}

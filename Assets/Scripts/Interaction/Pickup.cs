@@ -2,6 +2,8 @@ using UnityEngine;
 
 public abstract class Pickup : MonoBehaviour, IInteractable
 {
+    [SerializeField] private AudioClip pickupSound;
+
     public abstract string InteractionPrompt { get; }
     public virtual bool CanInteract => true;
 
@@ -11,6 +13,7 @@ public abstract class Pickup : MonoBehaviour, IInteractable
 
         if (inventory != null && TryPickUp(inventory))
         {
+            Sound.Play(pickupSound);
             Destroy(gameObject);
         }
     }

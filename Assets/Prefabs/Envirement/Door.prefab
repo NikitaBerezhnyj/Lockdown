@@ -50,6 +50,7 @@ MonoBehaviour:
   openOffset: {x: 0, y: 3, z: 0}
   openSpeed: 2
   canClose: 1
+  moveSound: {fileID: 8300000, guid: 3dabe3773602b39de0a521ce7b4d3f71, type: 3}
 --- !u!1 &6759930327367081763
 GameObject:
   m_ObjectHideFlags: 0
