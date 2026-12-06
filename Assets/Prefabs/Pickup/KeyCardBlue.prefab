@@ -114,3 +114,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KeyCardPickup
   type: 1
+  pickupSound: {fileID: 8300000, guid: eb09fd0d1bfc7fb370049374fa3f31b4, type: 3}

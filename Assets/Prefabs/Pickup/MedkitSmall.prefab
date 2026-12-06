@@ -55,11 +55,11 @@ PrefabInstance:
     - target: {fileID: 2418611148476547032, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -3052407598771564276, guid: 163ecea8c114477da3b187e265d1cbdd, type: 3}
+      objectReference: {fileID: 607603000665971326, guid: a516a03f00e8f01c164867514ae01b45, type: 3}
     - target: {fileID: 8348359511393286598, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: f1c22e70da1f434aa7047f0cc63493f1, type: 2}
+      objectReference: {fileID: 2100000, guid: 217e50afbe16870ab995d7f7bb34486b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86,3 +86,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MedkitPickup
   healAmount: 25
+  pickupSound: {fileID: 8300000, guid: 2860d27557f3755bae5135b4249e7f73, type: 3}

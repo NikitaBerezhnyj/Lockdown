@@ -79,3 +79,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponPickup
   weapon: {fileID: 11400000, guid: 40d833be40e0be447820ecc9527a3526, type: 2}
   ammo: 6
+  pickupSound: {fileID: 8300000, guid: d508006645e476debfa7059028099a07, type: 3}

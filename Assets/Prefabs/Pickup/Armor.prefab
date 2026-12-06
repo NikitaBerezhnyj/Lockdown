@@ -55,11 +55,11 @@ PrefabInstance:
     - target: {fileID: 2418611148476547032, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: -3041730669126319703, guid: f78dfa94f234424e826765bc0913d4c6, type: 3}
+      objectReference: {fileID: 607603000665971326, guid: ffdc1b27db96d2f0c395cc94d45dc6dc, type: 3}
     - target: {fileID: 8348359511393286598, guid: 4c0078b8d7aa6fa4fa215f347c423a87, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 05cb63369f4da36409f0c4330ddf3363, type: 2}
+      objectReference: {fileID: 2100000, guid: 217e50afbe16870ab995d7f7bb34486b, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -86,3 +86,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArmorPickup
   amount: 25
+  pickupSound: {fileID: 8300000, guid: 2860d27557f3755bae5135b4249e7f73, type: 3}
