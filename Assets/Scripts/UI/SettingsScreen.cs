@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -11,8 +12,15 @@ public class SettingsScreen : MonoBehaviour
     [SerializeField] private TMP_Text resolutionText;
     [SerializeField] private Button fullscreenButton;
     [SerializeField] private TMP_Text fullscreenText;
+    [SerializeField] private Button frameRateButton;
+    [SerializeField] private TMP_Text frameRateText;
+    [SerializeField] private Button languageButton;
+    [SerializeField] private TMP_Text languageText;
     [SerializeField] private Slider volumeSlider;
     [SerializeField] private Slider sensitivitySlider;
+    [SerializeField] private Button controlsButton;
+    [SerializeField] private ControlsScreen controlsScreen;
+    [SerializeField] private GameObject content;
     [SerializeField] private Button backButton;
 
     private List<Vector2Int> _resolutions;
@@ -40,8 +48,13 @@ public class SettingsScreen : MonoBehaviour
 
         resolutionButton.onClick.AddListener(SelectNextResolution);
         fullscreenButton.onClick.AddListener(ToggleFullscreen);
+        frameRateButton.onClick.AddListener(SelectNextFrameRate);
+        languageButton.onClick.AddListener(SelectNextLanguage);
+        Localization.Changed += UpdateLabels;
         volumeSlider.onValueChanged.AddListener(SetVolume);
         sensitivitySlider.onValueChanged.AddListener(SetSensitivity);
+        controlsButton.onClick.AddListener(OpenControls);
+        controlsScreen.Closed += OnControlsClosed;
         backButton.onClick.AddListener(Hide);
     }
 
@@ -49,8 +62,13 @@ public class SettingsScreen : MonoBehaviour
     {
         resolutionButton.onClick.RemoveListener(SelectNextResolution);
         fullscreenButton.onClick.RemoveListener(ToggleFullscreen);
+        frameRateButton.onClick.RemoveListener(SelectNextFrameRate);
+        languageButton.onClick.RemoveListener(SelectNextLanguage);
+        Localization.Changed -= UpdateLabels;
         volumeSlider.onValueChanged.RemoveListener(SetVolume);
         sensitivitySlider.onValueChanged.RemoveListener(SetSensitivity);
+        controlsButton.onClick.RemoveListener(OpenControls);
+        controlsScreen.Closed -= OnControlsClosed;
         backButton.onClick.RemoveListener(Hide);
 
         PlayerPrefs.Save();
@@ -58,6 +76,11 @@ public class SettingsScreen : MonoBehaviour
 
     private void Update()
     {
+        if (controlsScreen.IsOpen)
+        {
+            return;
+        }
+
         if (EventSystem.current.currentSelectedGameObject == null)
         {
             SelectFirstControl();
@@ -73,8 +96,38 @@ public class SettingsScreen : MonoBehaviour
 
     public void Hide()
     {
+        if (controlsScreen.IsOpen)
+        {
+            controlsScreen.Hide();
+        }
+
         gameObject.SetActive(false);
         EventSystem.current.SetSelectedGameObject(_previousSelection);
+    }
+
+    // Esc or B: closes the controls screen first, then the settings.
+    public void GoBack()
+    {
+        if (controlsScreen.IsOpen)
+        {
+            controlsScreen.GoBack();
+        }
+        else
+        {
+            Hide();
+        }
+    }
+
+    private void OpenControls()
+    {
+        content.SetActive(false);
+        controlsScreen.Show();
+    }
+
+    private void OnControlsClosed()
+    {
+        content.SetActive(true);
+        EventSystem.current.SetSelectedGameObject(controlsButton.gameObject);
     }
 
     private void SelectFirstControl()
@@ -100,6 +153,20 @@ public class SettingsScreen : MonoBehaviour
         ApplyScreen();
     }
 
+    private void SelectNextFrameRate()
+    {
+        int[] rates = GameSettings.FrameRates;
+        int next = (Array.IndexOf(rates, GameSettings.FrameRate) + 1) % rates.Length;
+        GameSettings.FrameRate = rates[next];
+        UpdateLabels();
+    }
+
+    private void SelectNextLanguage()
+    {
+        int languageCount = Enum.GetValues(typeof(Language)).Length;
+        Localization.Current = (Language)(((int)Localization.Current + 1) % languageCount);
+    }
+
     private void ApplyScreen()
     {
         FullScreenMode mode = _isFullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
@@ -109,8 +176,10 @@ public class SettingsScreen : MonoBehaviour
 
     private void UpdateLabels()
     {
-        resolutionText.text = $"RESOLUTION: {_resolution.x} x {_resolution.y}";
-        fullscreenText.text = $"FULLSCREEN: {(_isFullscreen ? "ON" : "OFF")}";
+        resolutionText.text = $"{Localization.Get("RESOLUTION")}: {_resolution.x} x {_resolution.y}";
+        fullscreenText.text = $"{Localization.Get("FULLSCREEN")}: {Localization.Get(_isFullscreen ? "ON" : "OFF")}";
+        frameRateText.text = $"{Localization.Get("FPS LIMIT")}: {GameSettings.FrameRate}";
+        languageText.text = $"{Localization.Get("LANGUAGE")}: {Localization.GetName(Localization.Current)}";
     }
 
     private void SetVolume(float value)

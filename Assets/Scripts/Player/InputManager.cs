@@ -32,6 +32,7 @@ public class InputManager : MonoBehaviour
 
     private void OnEnable()
     {
+        ControlSettings.Load(_inputSystem.asset);
         _inputSystem.Player.Enable();
     }
 

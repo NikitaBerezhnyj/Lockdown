@@ -33,16 +33,18 @@ public class PlayerHud : MonoBehaviour
 
     private void Update()
     {
-        if (!IsPausePressed())
-        {
-            return;
-        }
-
         if (pauseScreen.IsOpen)
         {
-            pauseScreen.Hide();
+            if (UIInput.IsCancelPressed())
+            {
+                pauseScreen.GoBack();
+            }
+            else if (IsPausePressed())
+            {
+                pauseScreen.Hide();
+            }
         }
-        else if (inputManager.enabled)
+        else if (IsPausePressed() && inputManager.enabled)
         {
             pauseScreen.Show();
         }

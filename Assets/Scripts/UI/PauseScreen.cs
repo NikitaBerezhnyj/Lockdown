@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -38,12 +37,6 @@ public class PauseScreen : MonoBehaviour
 
     private void Update()
     {
-        if (IsCancelPressed())
-        {
-            GoBack();
-            return;
-        }
-
         if (!settingsScreen.IsOpen && EventSystem.current.currentSelectedGameObject == null)
         {
             EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
@@ -78,11 +71,12 @@ public class PauseScreen : MonoBehaviour
         inputManager.enabled = true;
     }
 
-    private void GoBack()
+    // Esc or B: one step back, from settings to the pause menu, then to the game.
+    public void GoBack()
     {
         if (settingsScreen.IsOpen)
         {
-            settingsScreen.Hide();
+            settingsScreen.GoBack();
         }
         else
         {
@@ -96,11 +90,6 @@ public class PauseScreen : MonoBehaviour
         {
             element.SetActive(isVisible);
         }
-    }
-
-    private static bool IsCancelPressed()
-    {
-        return Gamepad.current != null && Gamepad.current.buttonEast.wasPressedThisFrame;
     }
 
     private void OpenMainMenu()
