@@ -50,8 +50,8 @@ public class LevelCompleteScreen : MonoBehaviour
     {
         _nextScene = nextScene;
 
-        killsText.text = $"Kills: {_stats.Kills}";
-        timeText.text = $"Time: {TimeSpan.FromSeconds(_stats.Elapsed):mm\\:ss}";
+        killsText.text = $"{Localization.Get("Kills")}: {_stats.Kills} / {_stats.TotalEnemies}";
+        timeText.text = $"{Localization.Get("Time")}: {TimeSpan.FromSeconds(_stats.Elapsed):mm\\:ss}";
         nextButton.gameObject.SetActive(!string.IsNullOrEmpty(nextScene));
 
         gameObject.SetActive(true);
@@ -82,4 +82,4 @@ public class LevelCompleteScreen : MonoBehaviour
         GameSession.RestartLevel();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
-}
+}
