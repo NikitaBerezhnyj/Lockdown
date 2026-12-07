@@ -77,6 +77,11 @@ public class ThemedElement : MonoBehaviour, IPointerEnterHandler, ISelectHandler
             return;
         }
 
+        if (Application.isPlaying)
+        {
+            theme.AddCyrillicFallbacks();
+        }
+
         switch (style)
         {
             case Style.Logo:

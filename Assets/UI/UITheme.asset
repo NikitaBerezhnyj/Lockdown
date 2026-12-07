@@ -18,6 +18,8 @@ MonoBehaviour:
   logoSize: 112
   titleSize: 72
   labelSize: 30
+  titleCyrillicFont: {fileID: 12800000, guid: 1e07c80425f8ee744b6177e756a6fdc7, type: 3}
+  textCyrillicFont: {fileID: 12800000, guid: c4d81f6a92b3470e8a5f1d2e7b09c3a8, type: 3}
   buttonSize: {x: 360, y: 60}
   button: {fileID: 21300000, guid: 50b30ad09da66a093d32ae3aaba9caac, type: 3}
   buttonSelected: {fileID: 21300000, guid: 36d5bf97448229c62560b3cea07d492d, type: 3}

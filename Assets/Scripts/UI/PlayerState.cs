@@ -15,6 +15,6 @@ public class PlayerState : MonoBehaviour
         var maxArmor = playerHealth.MaxArmor;
 
         healthText.text = $"HP: {healthpoints} / {maxHealthpoints}";
-        armorText.text = $"Armor: {armor} / {maxArmor}";
+        armorText.text = $"{Localization.Get("Armor")}: {armor} / {maxArmor}";
     }
 }

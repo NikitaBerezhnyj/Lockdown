@@ -9,7 +9,7 @@ public class DoorButton : MonoBehaviour, IInteractable
 
     private Mesh _normalMesh;
 
-    public string InteractionPrompt => door.IsOpen ? "Close door" : "Open door";
+    public string InteractionPrompt => Localization.Get(door.IsOpen ? "Close door" : "Open door");
     public bool CanInteract => door != null;
 
     private void Awake()
@@ -32,4 +32,4 @@ public class DoorButton : MonoBehaviour, IInteractable
 
         model.sharedMesh = door.IsOpen ? pressedMesh : _normalMesh;
     }
-}
+}

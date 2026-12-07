@@ -13,6 +13,12 @@ public class UITheme : ScriptableObject
     public float titleSize = 72f;
     public float labelSize = 30f;
 
+    [Header("Cyrillic")]
+    [Tooltip("Stands in for the Cyrillic letters the title font does not have.")]
+    public Font titleCyrillicFont;
+    [Tooltip("Stands in for the Cyrillic letters the text font does not have.")]
+    public Font textCyrillicFont;
+
     [Header("Buttons")]
     public Vector2 buttonSize = new Vector2(360f, 60f);
     public Sprite button;
@@ -29,6 +35,22 @@ public class UITheme : ScriptableObject
     public Sprite bar;
     public Sprite barHandle;
     public Color barFillColor = Color.red;
+
+    public void AddCyrillicFallbacks()
+    {
+        AddFallback(titleFont, titleCyrillicFont);
+        AddFallback(textFont, textCyrillicFont);
+    }
+
+    private static void AddFallback(TMP_FontAsset font, Font fallbackSource)
+    {
+        font.fallbackFontAssetTable.RemoveAll(fallback => fallback == null);
+
+        if (!font.fallbackFontAssetTable.Exists(fallback => fallback.sourceFontFile == fallbackSource))
+        {
+            font.fallbackFontAssetTable.Add(TMP_FontAsset.CreateFontAsset(fallbackSource));
+        }
+    }
 
 #if UNITY_EDITOR
     private void OnValidate()

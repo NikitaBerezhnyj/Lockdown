@@ -8,7 +8,7 @@ public class KeyCardLock : MonoBehaviour, IInteractable
     private Door _door;
     private PlayerKeyCards _keyCards;
 
-    public string InteractionPrompt => "Open door";
+    public string InteractionPrompt => Localization.Get("Open door");
     public bool CanInteract => _door != null && !_door.IsOpen && _keyCards != null && _keyCards.Has(requiredCard);
 
     private void Awake()
@@ -24,4 +24,4 @@ public class KeyCardLock : MonoBehaviour, IInteractable
             _door.Open();
         }
     }
-}
+}

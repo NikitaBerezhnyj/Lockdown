@@ -11,12 +11,14 @@ public class KeyCardsHud : MonoBehaviour
     private void OnEnable()
     {
         keyCards.Changed += Refresh;
+        Localization.Changed += Refresh;
         Refresh();
     }
 
     private void OnDisable()
     {
         keyCards.Changed -= Refresh;
+        Localization.Changed -= Refresh;
     }
 
     private void Refresh()
@@ -27,10 +29,10 @@ public class KeyCardsHud : MonoBehaviour
         {
             if (keyCards.Has(type))
             {
-                names.Add(type.ToString());
+                names.Add(Localization.Get(type.ToString()));
             }
         }
 
-        label.text = names.Count > 0 ? $"Key cards: {string.Join(", ", names)}" : string.Empty;
+        label.text = names.Count > 0 ? $"{Localization.Get("Key cards")}: {string.Join(", ", names)}" : string.Empty;
     }
-}
+}
