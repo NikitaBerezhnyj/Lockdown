@@ -8,6 +8,8 @@ public class BossMeleeAttack : EnemyAttack
     [SerializeField] private float windupTime = 0.65f;
     [Tooltip("How long before the dash the boss stops turning after the player")]
     [SerializeField] private float aimLockTime = 0.15f;
+    [Tooltip("How far ahead of a moving player the dash aims: 0 at the player, 1 where they will be")]
+    [SerializeField, Range(0f, 1f)] private float aimLead = 0.5f;
     [SerializeField] private float dashSpeed = 18f;
     [SerializeField] private float dashDuration = 0.4f;
 
@@ -25,6 +27,7 @@ public class BossMeleeAttack : EnemyAttack
     [SerializeField] private AudioClip hitSound;
 
     private const float NavMeshSearchDistance = 3f;
+    private const float HitShake = 0.6f;
 
     private Boss _boss;
     private NavMeshAgent _agent;
@@ -55,11 +58,21 @@ public class BossMeleeAttack : EnemyAttack
         _agent.velocity = Vector3.zero;
         _boss.ShowWindup(true);
 
+        Vector3 lastTargetPosition = target.transform.position;
+        Vector3 targetVelocity = Vector3.zero;
+
         for (float time = 0f; time < windupTime; time += Time.deltaTime)
         {
+            if (Time.deltaTime > 0f)
+            {
+                Vector3 frameVelocity = (target.transform.position - lastTargetPosition) / Time.deltaTime;
+                targetVelocity = Vector3.Lerp(targetVelocity, frameVelocity, 10f * Time.deltaTime);
+                lastTargetPosition = target.transform.position;
+            }
+
             if (time < windupTime - aimLockTime)
             {
-                transform.rotation = Quaternion.LookRotation(GetFlatOffset(target));
+                transform.rotation = Quaternion.LookRotation(GetAimOffset(target, targetVelocity));
             }
 
             yield return null;
@@ -95,8 +108,21 @@ public class BossMeleeAttack : EnemyAttack
 
         Sound.PlayAt(hitSound, transform.position);
         target.TakeDamage(damage, transform.position);
+        CameraShake.Add(HitShake);
         target.GetComponent<PlayerMovement>().ApplyKnockback(offset.normalized * knockbackSpeed);
         return true;
+    }
+
+    // Toward where a moving player will be when the dash reaches them, so running in circles doesn't dodge it.
+    private Vector3 GetAimOffset(PlayerHealth target, Vector3 targetVelocity)
+    {
+        Vector3 offset = GetFlatOffset(target);
+        float timeToReach = aimLockTime + offset.magnitude / dashSpeed;
+        Vector3 lead = targetVelocity * (timeToReach * aimLead);
+        lead.y = 0f;
+
+        Vector3 aim = offset + lead;
+        return aim.sqrMagnitude > 0.01f ? aim : offset;
     }
 
     private Vector3 GetFlatOffset(PlayerHealth target)

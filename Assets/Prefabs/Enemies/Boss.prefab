@@ -452,10 +452,11 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   lootTable: {fileID: 0}
+  bloodSize: 3
   shootAttack: {fileID: 3226366675299390549}
   meleeAttack: {fileID: 408391094477106049}
   phaseTwoHealthFraction: 0.5
-  phaseTwoSpeed: 8.5
+  phaseTwoSpeed: 9
   transitionDuration: 1.5
   blinkInterval: 0.15
   body: {fileID: 7770818247776592219}
@@ -498,7 +499,7 @@ MonoBehaviour:
   pellets: 1
   spread: 0.07
   effects: {fileID: 6690314343461224043}
-  shotsPerBurst: 10
+  shotsPerBurst: 8
   burstPause: 2.2
   meleeRange: 2.5
   meleeDamage: 12
@@ -527,7 +528,7 @@ MonoBehaviour:
   hitRange: 1.6
   knockbackSpeed: 16
   hitRecoveryTime: 1.1
-  missRecoveryTime: 0.5
+  missRecoveryTime: 1.2
   dashSound: {fileID: 8300000, guid: 760c84d51c0439e01d0328ea77ad5bb1, type: 3}
   hitSound: {fileID: 8300000, guid: 7d54635913c8c7f5e758576cd58e1981, type: 3}
 --- !u!1 &4059525059412218161

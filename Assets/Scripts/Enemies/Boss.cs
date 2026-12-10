@@ -8,6 +8,12 @@ public class Boss : Enemy
     [SerializeField] private ShootAttack shootAttack;
     [SerializeField] private BossMeleeAttack meleeAttack;
 
+    [Header("Hunting")]
+    [Tooltip("Speed while the player has been out of sight for a while, so running around cover doesn't work")]
+    [SerializeField] private float huntSpeed = 5f;
+    [Tooltip("Seconds out of sight before the boss starts hunting; hiding to reload is fine")]
+    [SerializeField] private float huntDelay = 2f;
+
     [Header("Second Phase")]
     [SerializeField, Range(0f, 1f)] private float phaseTwoHealthFraction = 0.5f;
     [SerializeField] private float phaseTwoSpeed = 8.5f;
@@ -31,6 +37,8 @@ public class Boss : Enemy
 
     private bool _isPhaseTwo;
     private bool _isTransitioning;
+    private bool _hasSeenPlayer;
+    private float _lastSeenTime;
     private Color _normalColor;
 
     protected override void Awake()
@@ -48,7 +56,25 @@ public class Boss : Enemy
             return;
         }
 
+        // Once it has seen the player, the boss always heads for where they are, not where it last saw them,
+        // so it comes around cover from the other side instead of trailing behind.
+        if (_hasSeenPlayer)
+        {
+            Alert();
+        }
+
         base.Update();
+
+        if (SeesPlayer)
+        {
+            _hasSeenPlayer = true;
+            _lastSeenTime = Time.time;
+        }
+
+        if (!_isPhaseTwo)
+        {
+            SetSpeed(Time.time - _lastSeenTime > huntDelay ? huntSpeed : Speed);
+        }
     }
 
     public override void TakeDamage(float damageAmount)
