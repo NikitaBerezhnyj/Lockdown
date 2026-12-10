@@ -8,12 +8,26 @@ on:
 jobs:
   build:
     strategy:
+      # One platform failing shouldn't cancel the other one's build.
+      fail-fast: false
       matrix:
         targetPlatform:
           - StandaloneWindows64
           - StandaloneLinux64
     runs-on: ubuntu-latest
     steps:
+      # The Unity Docker image and the Library folder take a lot of space; the runner's preinstalled
+      # SDKs we don't use are removed so the build isn't killed for lack of disk.
+      - uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: false
+
       - uses: actions/checkout@v4
         with:
           lfs: true
