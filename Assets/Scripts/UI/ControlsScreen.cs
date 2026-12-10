@@ -27,7 +27,11 @@ public class ControlsScreen : MonoBehaviour
         ("Interact", "Interact"),
         ("Kick", "Kick"),
         ("NextWeapon", "Next weapon"),
-        ("PreviousWeapon", "Previous weapon")
+        ("PreviousWeapon", "Previous weapon"),
+        ("Weapon1", "Revolver"),
+        ("Weapon2", "Shotgun"),
+        ("Weapon3", "SMG"),
+        ("Weapon4", "Grenade")
     };
 
     private static readonly Color InactiveTabColor = new Color(0.55f, 0.55f, 0.55f, 1f);

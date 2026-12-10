@@ -17,3 +17,4 @@ MonoBehaviour:
   ammoType: 3
   magazineSize: 1
   isThrowable: 1
+  slot: 4

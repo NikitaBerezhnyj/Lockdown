@@ -26,6 +26,10 @@ public class InputManager : MonoBehaviour
         _inputSystem.Player.Jump.performed += ctx => _movement.Jump();
         _inputSystem.Player.NextWeapon.performed += ctx => _weaponController.SwitchWeapon(1);
         _inputSystem.Player.PreviousWeapon.performed += ctx => _weaponController.SwitchWeapon(-1);
+        _inputSystem.Player.Weapon1.performed += ctx => _weaponController.SelectSlot(1);
+        _inputSystem.Player.Weapon2.performed += ctx => _weaponController.SelectSlot(2);
+        _inputSystem.Player.Weapon3.performed += ctx => _weaponController.SelectSlot(3);
+        _inputSystem.Player.Weapon4.performed += ctx => _weaponController.SelectSlot(4);
 
         _inputSystem.Player.Sprint.performed += OnSprintPerformed;
     }
@@ -34,6 +38,10 @@ public class InputManager : MonoBehaviour
     {
         ControlSettings.Load(_inputSystem.asset);
         _inputSystem.Player.Enable();
+
+        // Gameplay always runs with a hidden, locked cursor; menus unlock it themselves.
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void OnDisable()

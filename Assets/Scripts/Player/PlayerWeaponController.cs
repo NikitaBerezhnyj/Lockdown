@@ -94,6 +94,18 @@ public class PlayerWeaponController : MonoBehaviour
         }
     }
 
+    public void SelectSlot(int slot)
+    {
+        for (int index = 0; index < _inventory.State.Weapons.Count; index++)
+        {
+            if (_inventory.State.Weapons[index].Data.Slot == slot)
+            {
+                Equip(index);
+                return;
+            }
+        }
+    }
+
     public void ProcessFire(bool fire, bool alternateFire)
     {
         if (_currentWeapon == null)

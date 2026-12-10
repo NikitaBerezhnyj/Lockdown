@@ -16,3 +16,4 @@ MonoBehaviour:
   prefab: {fileID: 655379372302799267, guid: b15384ce4139d1a4ba63978c56c36d51, type: 3}
   ammoType: 1
   magazineSize: 8
+  slot: 2
