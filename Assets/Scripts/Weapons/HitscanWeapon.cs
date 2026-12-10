@@ -9,10 +9,13 @@ public class HitscanWeapon : Weapon
 
     [Header("Effects")]
     [SerializeField] private ShotEffects effects;
+    [Tooltip("Camera shake per shot, 0..1")]
+    [SerializeField] private float shotShake = 0.15f;
 
     protected override void Fire()
     {
         effects.PlayMuzzleFlash();
+        CameraShake.Add(shotShake);
 
         Vector3 origin = PlayerCamera.transform.position;
 

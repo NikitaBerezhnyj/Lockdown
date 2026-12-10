@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -18,6 +19,10 @@ public class Enemy : MonoBehaviour, IDamageable
     [Header("Loot")]
     [SerializeField] private LootTable lootTable;
 
+    [Header("Blood")]
+    [Tooltip("Size of the blood stain left on death; 0 leaves none")]
+    [SerializeField] private float bloodSize = 1.5f;
+
     [Header("Sounds")]
     [SerializeField] private AudioClip alertSound;
     [SerializeField] private AudioClip hurtSound;
@@ -26,6 +31,13 @@ public class Enemy : MonoBehaviour, IDamageable
     private const float HurtSoundInterval = 0.4f;
     private const float SightRadius = 0.15f;
     private const float AimAngle = 25f;
+    private const float HitFlashDuration = 0.06f;
+
+    // A dim blood-red glow, not a bright arcade flash: the game is meant to feel grim.
+    private static readonly Color HitFlashColor = new Color(0.35f, 0.03f, 0.02f);
+
+    private static readonly int EmissionMapId = Shader.PropertyToID("_EmissionMap");
+    private static readonly int EmissionColorId = Shader.PropertyToID("_EmissionColor");
 
     private float _health;
     private PlayerHealth _player;
@@ -35,11 +47,15 @@ public class Enemy : MonoBehaviour, IDamageable
     private Vector3 _lastKnownPosition;
     private float _nextHurtSoundTime;
     private float _attackAllowedTime;
+    private MeshRenderer[] _renderers;
+    private MaterialPropertyBlock _hitFlash;
+    private Coroutine _hitFlashRoutine;
 
     public float Health => _health;
     public float MaxHealth => maxHealth;
     public float Speed => speed;
     public bool SeesPlayer { get; private set; }
+    public bool Bleeds => bloodSize > 0f;
     public Vector3 PlayerCenter => _playerCollider.bounds.center;
     public static event Action Killed;
 
@@ -54,6 +70,12 @@ public class Enemy : MonoBehaviour, IDamageable
         _playerCollider = _player.GetComponent<Collider>();
         CurrentAttack = GetComponent<EnemyAttack>();
         _agent = GetComponent<NavMeshAgent>();
+
+        // The glow covers the whole model, on top of whatever material it has.
+        _renderers = GetComponentsInChildren<MeshRenderer>();
+        _hitFlash = new MaterialPropertyBlock();
+        _hitFlash.SetTexture(EmissionMapId, Texture2D.whiteTexture);
+        _hitFlash.SetColor(EmissionColorId, HitFlashColor);
 
         if (CanMove)
         {
@@ -110,7 +132,7 @@ public class Enemy : MonoBehaviour, IDamageable
         }
     }
 
-    private void Alert()
+    protected void Alert()
     {
         if (!_isAlerted)
         {
@@ -197,6 +219,7 @@ public class Enemy : MonoBehaviour, IDamageable
         }
 
         _health = Mathf.Max(_health - damageAmount, 0f);
+        FlashOnHit();
 
         Alert();
 
@@ -207,6 +230,32 @@ public class Enemy : MonoBehaviour, IDamageable
         else
         {
             PlayHurtSound();
+        }
+    }
+
+    private void FlashOnHit()
+    {
+        if (_hitFlashRoutine != null)
+        {
+            StopCoroutine(_hitFlashRoutine);
+        }
+
+        _hitFlashRoutine = StartCoroutine(HitFlash());
+    }
+
+    private IEnumerator HitFlash()
+    {
+        SetHitFlash(_hitFlash);
+        yield return new WaitForSeconds(HitFlashDuration);
+        SetHitFlash(null);
+        _hitFlashRoutine = null;
+    }
+
+    private void SetHitFlash(MaterialPropertyBlock block)
+    {
+        foreach (MeshRenderer meshRenderer in _renderers)
+        {
+            meshRenderer.SetPropertyBlock(block);
         }
     }
 
@@ -224,6 +273,7 @@ public class Enemy : MonoBehaviour, IDamageable
     protected virtual void Die()
     {
         Sound.PlayAt(deathSound, transform.position);
+        BloodDecals.Spawn(transform.position, bloodSize);
 
         if (lootTable != null)
         {

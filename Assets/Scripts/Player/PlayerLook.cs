@@ -20,8 +20,13 @@ public class PlayerLook : MonoBehaviour
         Vector2 sensitivity = isPointer ? mouseSensitivity : stickSensitivity * Time.deltaTime;
         Vector2 rotation = Vector2.Scale(input, sensitivity) * (GameSettings.Sensitivity * zoom);
 
+        if (GameSettings.InvertY)
+        {
+            rotation.y = -rotation.y;
+        }
+
         _xRotation = Mathf.Clamp(_xRotation - rotation.y, -80f, 80f);
-        camera.transform.localRotation = Quaternion.Euler(_xRotation, 0, 0);
+        camera.transform.localRotation = Quaternion.Euler(_xRotation, 0, 0) * CameraShake.Offset;
         transform.Rotate(Vector3.up * rotation.x);
     }
 }

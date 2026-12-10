@@ -11,12 +11,15 @@ public abstract class Weapon : MonoBehaviour
     [SerializeField] private AudioClip fireSound;
     [SerializeField] private AudioClip reloadSound;
     [SerializeField] private AudioClip emptySound;
+    [Tooltip("Played when a shot hits an enemy")]
+    [SerializeField] private AudioClip hitSound;
 
     private const float EmptySoundInterval = 0.4f;
 
     private WeaponState _state;
     private AmmoPool _ammoPool;
     private float _nextFireTime;
+    private int _hitSoundFrame = -1;
 
     protected Camera PlayerCamera { get; private set; }
 
@@ -98,6 +101,21 @@ public abstract class Weapon : MonoBehaviour
         if (target != null)
         {
             target.TakeDamage(damage);
+        }
+
+        if (target is Enemy)
+        {
+            PlayHitSound();
+        }
+    }
+
+    // Once per frame, so the shotgun's pellets give one hit sound, not a burst.
+    private void PlayHitSound()
+    {
+        if (_hitSoundFrame != Time.frameCount)
+        {
+            _hitSoundFrame = Time.frameCount;
+            Sound.Play(hitSound);
         }
     }
 

@@ -5,6 +5,8 @@ public class ShotEffects : MonoBehaviour
     [SerializeField] private Tracer tracerPrefab;
     [SerializeField] private GameObject muzzleFlashPrefab;
     [SerializeField] private ParticleSystem impactPrefab;
+    [Tooltip("Played instead of the impact on enemies that bleed, if blood is on")]
+    [SerializeField] private ParticleSystem bloodImpactPrefab;
     [SerializeField] private float flashDuration = 0.05f;
 
     public void PlayMuzzleFlash()
@@ -34,6 +36,9 @@ public class ShotEffects : MonoBehaviour
 
     public void PlayImpact(RaycastHit hit)
     {
-        Instantiate(impactPrefab, hit.point, Quaternion.LookRotation(hit.normal));
+        Enemy enemy = hit.collider.GetComponentInParent<Enemy>();
+        bool isBlood = GameSettings.Blood && enemy != null && enemy.Bleeds;
+
+        Instantiate(isBlood ? bloodImpactPrefab : impactPrefab, hit.point, Quaternion.LookRotation(hit.normal));
     }
 }

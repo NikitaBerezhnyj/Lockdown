@@ -14,6 +14,10 @@ public class SettingsScreen : MonoBehaviour
     [SerializeField] private TMP_Text fullscreenText;
     [SerializeField] private Button frameRateButton;
     [SerializeField] private TMP_Text frameRateText;
+    [SerializeField] private Button bloodButton;
+    [SerializeField] private TMP_Text bloodText;
+    [SerializeField] private Button invertYButton;
+    [SerializeField] private TMP_Text invertYText;
     [SerializeField] private Button languageButton;
     [SerializeField] private TMP_Text languageText;
     [SerializeField] private Slider volumeSlider;
@@ -49,6 +53,8 @@ public class SettingsScreen : MonoBehaviour
         resolutionButton.onClick.AddListener(SelectNextResolution);
         fullscreenButton.onClick.AddListener(ToggleFullscreen);
         frameRateButton.onClick.AddListener(SelectNextFrameRate);
+        bloodButton.onClick.AddListener(ToggleBlood);
+        invertYButton.onClick.AddListener(ToggleInvertY);
         languageButton.onClick.AddListener(SelectNextLanguage);
         Localization.Changed += UpdateLabels;
         volumeSlider.onValueChanged.AddListener(SetVolume);
@@ -63,6 +69,8 @@ public class SettingsScreen : MonoBehaviour
         resolutionButton.onClick.RemoveListener(SelectNextResolution);
         fullscreenButton.onClick.RemoveListener(ToggleFullscreen);
         frameRateButton.onClick.RemoveListener(SelectNextFrameRate);
+        bloodButton.onClick.RemoveListener(ToggleBlood);
+        invertYButton.onClick.RemoveListener(ToggleInvertY);
         languageButton.onClick.RemoveListener(SelectNextLanguage);
         Localization.Changed -= UpdateLabels;
         volumeSlider.onValueChanged.RemoveListener(SetVolume);
@@ -161,6 +169,18 @@ public class SettingsScreen : MonoBehaviour
         UpdateLabels();
     }
 
+    private void ToggleBlood()
+    {
+        GameSettings.Blood = !GameSettings.Blood;
+        UpdateLabels();
+    }
+
+    private void ToggleInvertY()
+    {
+        GameSettings.InvertY = !GameSettings.InvertY;
+        UpdateLabels();
+    }
+
     private void SelectNextLanguage()
     {
         int languageCount = Enum.GetValues(typeof(Language)).Length;
@@ -179,6 +199,8 @@ public class SettingsScreen : MonoBehaviour
         resolutionText.text = $"{Localization.Get("RESOLUTION")}: {_resolution.x} x {_resolution.y}";
         fullscreenText.text = $"{Localization.Get("FULLSCREEN")}: {Localization.Get(_isFullscreen ? "ON" : "OFF")}";
         frameRateText.text = $"{Localization.Get("FPS LIMIT")}: {GameSettings.FrameRate}";
+        bloodText.text = $"{Localization.Get("BLOOD")}: {Localization.Get(GameSettings.Blood ? "ON" : "OFF")}";
+        invertYText.text = $"{Localization.Get("INVERT Y")}: {Localization.Get(GameSettings.InvertY ? "ON" : "OFF")}";
         languageText.text = $"{Localization.Get("LANGUAGE")}: {Localization.GetName(Localization.Current)}";
     }
 

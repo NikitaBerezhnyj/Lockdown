@@ -1,7 +1,7 @@
 AUDIO CREDITS
 
 Freedoom (https://freedoom.github.io), BSD 3-Clause, license text below. Some clips are trimmed or re-pitched.
-  Weapons: all (Explosion is mixed with a Luanti sound)
+  Weapons: all except Hit (Explosion is mixed with a Luanti sound)
   Player: Jump, Hurt, Death
   Enemies: all
   World: DoorOpen, ButtonPress, PickupItem, PickupWeapon, PickupAdrenaline
@@ -23,6 +23,7 @@ Mechvibes (https://github.com/hainguyents13/mechvibes), MIT, license text below
 
 Generated for Lockdown
   Ambience: FacilityLoop, AlarmLoop
+  Weapons: Hit
   World: LampCrackle
 
 --------------------------------------------------------------------------------

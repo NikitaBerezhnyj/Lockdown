@@ -9,6 +9,9 @@ public class GrenadeProjectile : MonoBehaviour
     [SerializeField] private GameObject explosionEffect;
     [SerializeField] private AudioClip explosionSound;
 
+    private const float ExplosionShake = 0.7f;
+    private const float ExplosionShakeRadius = 15f;
+
     private float _timer;
 
     private void Start()
@@ -29,6 +32,7 @@ public class GrenadeProjectile : MonoBehaviour
     private void Explode()
     {
         Sound.PlayAt(explosionSound, transform.position);
+        CameraShake.AddAt(transform.position, ExplosionShake, ExplosionShakeRadius);
 
         if (explosionEffect != null)
         {

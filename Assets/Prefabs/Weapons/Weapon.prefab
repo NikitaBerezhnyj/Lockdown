@@ -176,6 +176,7 @@ MonoBehaviour:
   effects: {fileID: 6562884330911660649}
   reloadSound: {fileID: 8300000, guid: 7eea917ba023c4ef5fe36b3dce311e0f, type: 3}
   emptySound: {fileID: 8300000, guid: 63e8812d0b19a5702222d55ca663a51e, type: 3}
+  hitSound: {fileID: 8300000, guid: 9598625ad4624c80b2f69f55f50bea96, type: 3}
 --- !u!1 &7936442212225972793
 GameObject:
   m_ObjectHideFlags: 0
@@ -223,4 +224,5 @@ MonoBehaviour:
   tracerPrefab: {fileID: 5381015129654896757, guid: 65b00a2d35d148805071950eadec6f11, type: 3}
   muzzleFlashPrefab: {fileID: 8317736052146045479, guid: f675299b0c83e786d1711cbd2106119e, type: 3}
   impactPrefab: {fileID: 4060603841276129323, guid: e261e34a7b6bc3c62475263c78549014, type: 3}
+  bloodImpactPrefab: {fileID: 4060603841276129323, guid: 4a0b43f87a4b4a8eaaaa4cbb47cb44a4, type: 3}
   flashDuration: 0.05

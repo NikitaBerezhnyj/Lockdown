@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8558521639316694424, guid: 126b378e5f2d5524eabe9eb2d108dcea, type: 3}
+      propertyPath: shotShake
+      value: 0.05
+      objectReference: {fileID: 0}
+    - target: {fileID: -8558521639316694424, guid: 126b378e5f2d5524eabe9eb2d108dcea, type: 3}
       propertyPath: range
       value: 80
       objectReference: {fileID: 0}
