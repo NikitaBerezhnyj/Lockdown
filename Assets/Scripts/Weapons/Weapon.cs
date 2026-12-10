@@ -23,11 +23,19 @@ public abstract class Weapon : MonoBehaviour
 
     protected Camera PlayerCamera { get; private set; }
 
+    // Weapon is lowered for this long on reload and can't fire.
+    public const float ReloadDuration = 0.5f;
+
     public WeaponData Data => _state?.Data;
     public int CurrentAmmo => _state != null ? _state.MagazineAmmo : 0;
     public int ReserveAmmo => (_state != null && _ammoPool != null) ? _ammoPool.Get(_state.Data.AmmoType) : 0;
 
     public virtual bool HasAlternateFire => false;
+    // How hard the weapon kicks back on a shot, 0..1.
+    public virtual float Recoil => 0.1f;
+
+    public event System.Action Fired;
+    public event System.Action Reloaded;
 
     public void Initialize(WeaponState state, AmmoPool ammoPool, Camera playerCamera)
     {
@@ -46,6 +54,7 @@ public abstract class Weapon : MonoBehaviour
 
         Fire();
         SpendShot();
+        Fired?.Invoke();
     }
 
     public void TryAlternateFire()
@@ -57,6 +66,7 @@ public abstract class Weapon : MonoBehaviour
 
         AlternateFire();
         SpendShot();
+        Fired?.Invoke();
     }
 
     public void BlockFire(float seconds)
@@ -156,6 +166,8 @@ public abstract class Weapon : MonoBehaviour
 
         _state.MagazineAmmo += loaded;
         Sound.Play(reloadSound);
+        BlockFire(ReloadDuration);
+        Reloaded?.Invoke();
     }
 
     protected abstract void Fire();

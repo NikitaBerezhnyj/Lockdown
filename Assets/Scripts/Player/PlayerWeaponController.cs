@@ -27,6 +27,9 @@ public class PlayerWeaponController : MonoBehaviour
     private bool _isAiming;
     private float _defaultFieldOfView;
     private Vector3 _defaultHolderPosition;
+    private Quaternion _defaultHolderRotation;
+    private Vector3 _aimHolderPosition;
+    private WeaponMotion _motion;
 
     public Weapon CurrentWeapon => _currentWeapon;
 
@@ -35,6 +38,9 @@ public class PlayerWeaponController : MonoBehaviour
         _inventory = GetComponent<PlayerInventory>();
         _defaultFieldOfView = playerCamera.fieldOfView;
         _defaultHolderPosition = weaponHolder.localPosition;
+        _defaultHolderRotation = weaponHolder.localRotation;
+        _aimHolderPosition = _defaultHolderPosition;
+        _motion = new WeaponMotion(GetComponent<PlayerMovement>());
     }
 
     private void OnEnable()
@@ -75,7 +81,11 @@ public class PlayerWeaponController : MonoBehaviour
 
         playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFieldOfView, blend);
         weaponCamera.fieldOfView = playerCamera.fieldOfView;
-        weaponHolder.localPosition = Vector3.Lerp(weaponHolder.localPosition, targetPosition, blend);
+        _aimHolderPosition = Vector3.Lerp(_aimHolderPosition, targetPosition, blend);
+
+        _motion.Update(Time.deltaTime, _isAiming);
+        weaponHolder.localPosition = _aimHolderPosition + _motion.Position;
+        weaponHolder.localRotation = _defaultHolderRotation * _motion.Rotation;
     }
 
     public void SwitchWeapon(int direction)
@@ -150,6 +160,16 @@ public class PlayerWeaponController : MonoBehaviour
         _currentWeapon.BlockFire(AutoSwitchFireDelay);
     }
 
+    private void HandleFired()
+    {
+        _motion.Kick(_currentWeapon.Recoil);
+    }
+
+    private void HandleReloaded()
+    {
+        _motion.Dip(Weapon.ReloadDuration);
+    }
+
     private void HandleWeaponAdded(WeaponState state)
     {
         SpawnWeapon(state);
@@ -183,11 +203,16 @@ public class PlayerWeaponController : MonoBehaviour
 
         if (_currentWeapon != null)
         {
+            _currentWeapon.Fired -= HandleFired;
+            _currentWeapon.Reloaded -= HandleReloaded;
             _currentWeapon.gameObject.SetActive(false);
         }
 
         _currentWeapon = weapon;
+        _currentWeapon.Fired += HandleFired;
+        _currentWeapon.Reloaded += HandleReloaded;
         _currentWeapon.gameObject.SetActive(true);
+        _motion.Raise();
         _inventory.State.CurrentWeaponIndex = index;
 
         if (state.Data.IsThrowable && state.MagazineAmmo == 0)

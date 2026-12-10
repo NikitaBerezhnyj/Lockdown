@@ -22,6 +22,11 @@ public class PlayerMovement : MonoBehaviour
 
     private CharacterController _controller;
 
+    public bool IsGrounded => _isGrounded;
+    public bool IsSprinting { get; private set; }
+    // How hard the player pushes the move input, 0..1.
+    public float MoveAmount { get; private set; }
+
     public event Action<bool> SpeedBoostChanged;
     public event Action Jumped;
 
@@ -50,6 +55,8 @@ public class PlayerMovement : MonoBehaviour
     public void ProcessMove(Vector2 input, bool isSprinting)
     {
         float currentSpeed = (isSprinting ? sprintSpeed : speed) * _boostMultiplier;
+        MoveAmount = Mathf.Clamp01(input.magnitude);
+        IsSprinting = isSprinting && MoveAmount > 0.1f;
 
         Vector3 moveDirection = Vector3.zero;
         moveDirection.x = input.x;
