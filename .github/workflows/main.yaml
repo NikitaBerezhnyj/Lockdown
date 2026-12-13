@@ -27,6 +27,13 @@ jobs:
           large-packages: false
           docker-images: false
           swap-storage: false
+      
+      - name: Add swap
+        run: |
+          sudo fallocate -l 8G /swapfile-build
+          sudo chmod 600 /swapfile-build
+          sudo mkswap /swapfile-build
+          sudo swapon /swapfile-build
 
       - uses: actions/checkout@v4
         with:
