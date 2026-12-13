@@ -45,6 +45,9 @@ jobs:
           key: Library-${{ matrix.targetPlatform }}-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
           restore-keys: Library-${{ matrix.targetPlatform }}-
 
+      - name: Remove stale Unity pid files
+        run: sudo rm -f Library/burst.pid Library/ilpp.pid
+
       - uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -61,7 +64,7 @@ jobs:
           free -h
           df -h /
           sudo dmesg -T | grep -iE "out of memory|oom-kill|killed process" || echo "No OOM kills"
-          
+
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.targetPlatform }}
