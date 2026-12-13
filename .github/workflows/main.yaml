@@ -55,6 +55,13 @@ jobs:
           buildName: Lockdown
           versioning: None
 
+      - name: Diagnose
+        if: always()
+        run: |
+          free -h
+          df -h /
+          sudo dmesg -T | grep -iE "out of memory|oom-kill|killed process" || echo "No OOM kills"
+          
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.targetPlatform }}
