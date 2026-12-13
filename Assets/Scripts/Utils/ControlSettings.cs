@@ -38,6 +38,15 @@ public static class ControlSettings
         return path.StartsWith("<Keyboard>") || path.StartsWith("<Mouse>") || path.StartsWith("<Pointer>");
     }
 
+    // [E] is a key, (Y) is a gamepad button.
+    public static string GetHint(string actionName)
+    {
+        bool isGamepad = LastUsedDevice.IsGamepad;
+        string key = GetBindingText(actionName, isGamepad);
+
+        return isGamepad ? $"({key})" : $"[{key}]";
+    }
+
     // The key or button that triggers an action on the device the player is using, e.g. "E" or "Y".
     public static string GetBindingText(string actionName, bool isGamepad)
     {
@@ -55,11 +64,37 @@ public static class ControlSettings
 
             if (!binding.isComposite && IsForDevice(binding.path, isGamepad))
             {
-                return GetBindingText(action, index);
+                return binding.isPartOfComposite
+                    ? GetDirectionsText(action, isGamepad)
+                    : GetBindingText(action, index);
             }
         }
 
         return string.Empty;
+    }
+
+    // Keys that move in four directions are shown together, e.g. "WASD".
+    private static string GetDirectionsText(InputAction action, bool isGamepad)
+    {
+        string text = string.Empty;
+
+        foreach (string direction in new[] { "up", "left", "down", "right" })
+        {
+            for (int index = 0; index < action.bindings.Count; index++)
+            {
+                InputBinding binding = action.bindings[index];
+
+                if (binding.isPartOfComposite
+                    && string.Equals(binding.name, direction, System.StringComparison.OrdinalIgnoreCase)
+                    && IsForDevice(binding.path, isGamepad))
+                {
+                    text += GetBindingText(action, index);
+                    break;
+                }
+            }
+        }
+
+        return text;
     }
 
     public static string GetBindingText(InputAction action, int bindingIndex)

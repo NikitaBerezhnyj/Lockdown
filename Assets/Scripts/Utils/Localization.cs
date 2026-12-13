@@ -80,6 +80,11 @@ public static class Localization
         ["Blue"] = "Синя",
         ["Yellow"] = "Жовта",
 
+        // Tutorial
+        ["Aim"] = "Приціл",
+        ["Weapons"] = "Зброя",
+        ["{0} to strike"] = "{0} вдарити",
+
         // Story screens
         ["Skip"] = "Пропустити",
 

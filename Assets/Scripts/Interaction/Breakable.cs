@@ -7,6 +7,8 @@ public class Breakable : MonoBehaviour, IDamageable
     [SerializeField] private LootTable lootTable;
     [SerializeField] private AudioClip breakSound;
 
+    public bool DropsLoot => lootTable != null;
+
     public void TakeDamage(float damageAmount)
     {
         if (health <= 0f)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -26,6 +27,9 @@ public class PlayerKick : MonoBehaviour
     private float _nextKickTime;
 
     private float SwingTime => windupTime + strikeTime + returnTime;
+
+    // Raised when a kick lands on something that can be damaged.
+    public event Action<IDamageable> Struck;
 
     private void Awake()
     {
@@ -95,6 +99,7 @@ public class PlayerKick : MonoBehaviour
             if (target != null)
             {
                 target.TakeDamage(damage);
+                Struck?.Invoke(target);
             }
         }
     }

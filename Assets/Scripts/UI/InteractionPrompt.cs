@@ -37,10 +37,6 @@ public class InteractionPrompt : MonoBehaviour
     // Shows the key the player actually uses: their rebound key, or the gamepad button.
     private void Refresh()
     {
-        string key = ControlSettings.GetBindingText("Interact", LastUsedDevice.IsGamepad);
-
-        // [E] is a key, (Y) is a gamepad button.
-        string hint = LastUsedDevice.IsGamepad ? $"({key})" : $"[{key}]";
-        promptText.text = $"{hint} {_message}";
+        promptText.text = $"{ControlSettings.GetHint("Interact")} {_message}";
     }
 }
